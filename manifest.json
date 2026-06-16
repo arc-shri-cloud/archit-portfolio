@@ -1,0 +1,21 @@
+{
+  "name": "Archit Shrivastava",
+  "short_name": "Archit S.",
+  "description": "Portfolio of Archit Shrivastava — Product Leader & Independent Director",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0d0d",
+  "theme_color": "#c9a84c",
+  "icons": [
+    {
+      "src": "/profile.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/profile.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
