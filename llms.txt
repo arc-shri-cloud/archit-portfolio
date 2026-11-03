@@ -2,7 +2,7 @@
 
 > Product & Technology Leader | Independent Director | Builder
 
-Archit Shrivastava is a seasoned product and technology leader with over two decades of experience building consumer products across fintech, edtech, and mobile. He has held senior leadership positions at PayU (Naspers Group), Quikr, and other leading technology companies in India. He is available for Independent Director and Advisory Board roles.
+Archit Shrivastava is a seasoned product and technology leader with over two decades of experience building consumer products across fintech, edtech, and mobile. He has held senior leadership positions at Amazon, Yahoo, JioMart, Reliance Digital, Netmeds, Quikr, and other leading technology companies in India. He is available for Independent Director and Advisory Board roles.
 
 ## About
 
@@ -25,7 +25,7 @@ Archit Shrivastava is a seasoned product and technology leader with over two dec
 ## Career Highlights
 
 - 20+ years of product and technology leadership at scale
-- Led product at PayU / Naspers — one of India's largest fintech platforms
+- Led product at Amazon, Yahoo, JioMart, Reliance Digital, and Netmeds
 - Previously at Quikr — India's leading classifieds and services marketplace
 - Featured in Times of India, Business Standard, Economic Times, and other leading publications
 - IPL Chief Guest 2025
@@ -41,6 +41,7 @@ Archit Shrivastava is a seasoned product and technology leader with over two dec
 - **Party Games** — Charades, Truth or Dare, no sign-up required (Android) — https://www.architshrivastava.in/project-partygames.html
 - **Birds of India** — camera-based bird identification with GPS logging (Android) — https://www.architshrivastava.in/project-birdsofindia.html
 - **Science Behind Traditions** — Ayurvedic and scientific explanations of Indian rituals (Android) — https://www.architshrivastava.in/project-sciencetraditions.html
+- **ScamDrill** — AI-powered fraud awareness trainer with 120+ lessons across 12 academies (Android) — https://www.architshrivastava.in/project-scamdrill.html
 
 ## Board & Advisory
 
