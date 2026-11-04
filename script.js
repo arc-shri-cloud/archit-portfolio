@@ -8,6 +8,26 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', isLight ? 'light' : 'dark');
 });
 
+// ── Explore card flip (tap-to-flip on touch devices) ──────────────────────────
+// On hover-capable devices the CSS :hover flip is enough. On touch devices,
+// the first tap flips the card to reveal details instead of navigating away
+// immediately; a second tap on the (now-visible) link follows it.
+if (window.matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.explore-card').forEach(card => {
+    card.querySelector('.explore-card-inner')?.addEventListener('click', e => {
+      if (!card.classList.contains('is-flipped')) {
+        e.preventDefault();
+        document.querySelectorAll('.explore-card.is-flipped').forEach(c => { if (c !== card) c.classList.remove('is-flipped'); });
+        card.classList.add('is-flipped');
+      }
+    });
+  });
+}
+
+// ── Footer copyright year ─────────────────────────────────────────────────────
+const copyrightYear = document.getElementById('copyrightYear');
+if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
+
 // ── Navbar scroll + mobile toggle ────────────────────────────────────────────
 const navbar    = document.getElementById('navbar');
 const navToggle = document.getElementById('navToggle');

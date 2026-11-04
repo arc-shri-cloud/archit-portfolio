@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="project.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJN0WHZ75W"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DJN0WHZ75W');</script>
-  <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');</script>
+  <script>if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');</script>
   <style>
     /* Hero */
     .sec-hero { padding:110px 0 48px; border-bottom:1px solid var(--line); }
@@ -214,7 +214,6 @@
         <li><a href="section-highlights.html" class="nav-active">Highlights</a></li>
         <li><a href="section-experience.html">Experience</a></li>
         <li><a href="section-board.html">Board</a></li>
-        <li><a href="section-projects.html">Projects</a></li>
         <li><a href="section-awards.html">Awards</a></li>
         <li><a href="section-connect.html">Connect</a></li>
       </ul>
@@ -381,11 +380,13 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2025 Archit Shrivastava. All rights reserved.</p>
+      <p>© 2025–<span id="copyrightYear">2025</span> Archit Shrivastava. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
+    const copyrightYear = document.getElementById('copyrightYear');
+    if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
     document.getElementById('themeToggle').addEventListener('click', () => {
       const isLight = document.documentElement.classList.toggle('light');
       localStorage.setItem('theme', isLight ? 'light' : 'dark');

@@ -29,12 +29,11 @@ Archit Shrivastava is a seasoned product and technology leader with over two dec
 - Previously at Quikr — India's leading classifieds and services marketplace
 - Featured in Times of India, Business Standard, Economic Times, and other leading publications
 - IPL Chief Guest 2025
-- National Award for Best Digital Innovation
 - Recognised by Amazon Pay India
+- People's Choice Award at Hackathon
 
 ## Independent Projects (all built & shipped)
 
-- **AI Story** — personalised AI-generated stories for children (Android) — https://www.architshrivastava.in/project-aistory.html
 - **KidzAI** — age-safe AI literacy platform for schools — https://www.architshrivastava.in/project-kidzai.html
 - **TheFinWay** — FIRE calculator and financial planning without linking bank accounts (Android) — https://www.architshrivastava.in/project-thefinway.html
 - **Mindspark Kids** — 20+ offline curriculum-aligned educational games (Android) — https://www.architshrivastava.in/project-mindspark.html

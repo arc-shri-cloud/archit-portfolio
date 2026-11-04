@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="project.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJN0WHZ75W"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DJN0WHZ75W');</script>
-  <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light');</script>
+  <script>if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');</script>
   <style>
     .sec-hero { padding:110px 0 40px; border-bottom:1px solid var(--line); }
     .sec-hero-inner { max-width:1100px; margin:0 auto; padding:0 28px; }
@@ -89,6 +89,8 @@
     .ej-tab-inner{padding:36px 36px;height:100%;overflow-y:auto;}
     .ej-tab-inner h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:16px;}
     .ej-tab-inner p{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:16px;}
+    .ej-tab-inner p a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;}
+    .ej-tab-inner p a:hover{color:var(--gold2,var(--gold));}
     .ej-list{margin:12px 0 0 16px;color:var(--text2);font-size:14px;line-height:2;}
     .ej-list-2col{columns:2;column-gap:24px;}
     .exp-platform-logos{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
@@ -132,7 +134,6 @@
         <li><a href="section-highlights.html">Highlights</a></li>
         <li><a href="section-experience.html" class="nav-active">Experience</a></li>
         <li><a href="section-board.html">Board</a></li>
-        <li><a href="section-projects.html">Projects</a></li>
         <li><a href="section-awards.html">Awards</a></li>
         <li><a href="section-connect.html">Connect</a></li>
       </ul>
@@ -270,7 +271,7 @@
         <div class="ej-tab-content">
           <div class="ej-tab-inner">
             <h3>Innovation &amp; Intellectual Property</h3>
-            <p>Archit is a <strong>named inventor on patent work</strong> related to quality-based scoring and moderation of user-generated content — reflecting his long-standing interest in trust systems, scaled platforms, and intelligent automation. He actively explores how AI can reshape product management, education, governance, and digital ecosystems.</p>
+            <p>Archit is a named inventor on <a href="https://patents.google.com/patent/US11455553B2/en?inventor=Archit+Shrivastava" target="_blank" rel="noopener"><strong>US Patent 11,455,553 B2</strong></a>, related to quality-based scoring and moderation of user-generated content — reflecting his long-standing interest in trust systems, scaled platforms, and intelligent automation. He actively explores how AI can reshape product management, education, governance, and digital ecosystems.</p>
           </div>
         </div>
       </div>
@@ -316,11 +317,14 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2025 Archit Shrivastava. All rights reserved.</p>
+      <p>© 2025–<span id="copyrightYear">2025</span> Archit Shrivastava. All rights reserved.</p>
     </div>
   </footer>
 
     <script>
+    // Footer copyright year
+    const copyrightYear = document.getElementById('copyrightYear');
+    if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
     // Theme toggle
     document.getElementById('themeToggle').addEventListener('click', () => {
       const isLight = document.documentElement.classList.toggle('light');
