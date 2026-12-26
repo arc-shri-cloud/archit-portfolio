@@ -307,7 +307,7 @@
     show(`
       <div class="qbar">
         <span>Question ${G.i + 1} of ${G.qs.length} · <span class="cat">${catLabel(q)}</span></span>
-        <span>Score <b style="color:var(--text)">${G.score}</b>${G.streak > 1 ? ` · 🔥 ${G.streak}` : ''}</span>
+        <span id="soloScore">Score <b style="color:var(--text)">${G.score}</b>${G.streak > 1 ? ` · 🔥 ${G.streak}` : ''}</span>
       </div>
       <div class="timebar" id="timebar" hidden><i></i></div>
       <div class="clue small">${clueHTML(q.clue)}</div>
@@ -329,6 +329,8 @@
     const q = cur(), ok = i >= 0 && G.opts[i] === q.answer, pts = ok ? (G.hint ? 5 : 10) : 0;
     G.score += pts; G.streak = ok ? G.streak + 1 : 0; G.best = Math.max(G.best, G.streak);
     G.results.push({ id: q.id, ok });
+    const sc = document.getElementById('soloScore');
+    if (sc) sc.innerHTML = `Score <b style="color:var(--text)">${G.score}</b>${G.streak > 1 ? ` · 🔥 ${G.streak}` : ''}`;
     app.querySelectorAll('[data-o]').forEach((b, k) => {
       b.disabled = true;
       if (G.opts[k] === q.answer) b.classList.add('right');

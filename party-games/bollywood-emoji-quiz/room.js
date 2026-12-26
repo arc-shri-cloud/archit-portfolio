@@ -107,7 +107,7 @@ window.EQRoom = (() => {
       <div class="lobby">
         <div class="joinbox">
           <p class="muted">On your phone, open</p>
-          <p class="joinurl">${E_.esc(location.host + '/party-games')}</p>
+          <p class="joinurl">${E_.esc(location.host.replace(/^www\./, '') + '/party-games')}</p>
           <p class="muted">tap Join and type the code</p>
           <div class="code" aria-label="Room code">${H.code}</div>
           <div id="qr" hidden></div>

@@ -11,7 +11,7 @@ body { display: flex; flex-direction: column; min-height: 100%; }
 .field-note { font-size: 14px; color: var(--text3); margin-top: 6px; }
 .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .mode { text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 110px; transition: var(--tr); }
-.mode b { font-size: 16px; }
+.mode b { font-size: 16px; color: var(--text); }
 .mode span { font-size: 13px; color: var(--text2); }
 .mode .ic { font-family: var(--emoji); font-size: 24px; }
 .mode .txt { display: flex; flex-direction: column; gap: 4px; }
