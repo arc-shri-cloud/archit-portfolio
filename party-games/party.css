@@ -9,7 +9,7 @@
   --a: #e45a5a; --b: #3d8fe0; --c: #e9a630; --d: #3fb77a;
   --radius: 10px; --tr: 0.2s cubic-bezier(0.4,0,0.2,1);
   --font: 'DM Sans', system-ui, sans-serif; --serif: 'Cormorant Garamond', Georgia, serif;
-  --emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --emoji: 'DM Sans', system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }
 html.light {
   --ink: #f8f9fb; --ink2: #eef0f7; --ink3: #e2e6f0; --surface: #ffffff;

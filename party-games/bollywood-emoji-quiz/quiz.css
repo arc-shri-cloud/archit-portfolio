@@ -14,8 +14,9 @@ body { display: flex; flex-direction: column; min-height: 100%; }
 .mode b { font-size: 16px; }
 .mode span { font-size: 13px; color: var(--text2); }
 .mode .ic { font-family: var(--emoji); font-size: 24px; }
+.mode .txt { display: flex; flex-direction: column; gap: 4px; }
 .mode[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-dim); box-shadow: inset 0 0 0 1px var(--gold); }
-@media (max-width: 520px) { .modes { grid-template-columns: minmax(0, 1fr); } .mode { min-height: 0; flex-direction: row; align-items: center; gap: 12px; } .mode .txt { display: flex; flex-direction: column; } }
+@media (max-width: 520px) { .modes { grid-template-columns: minmax(0, 1fr); } .mode { min-height: 0; flex-direction: row; align-items: center; gap: 12px; } }
 .teams { display: flex; flex-direction: column; gap: 8px; }
 .team-row { display: flex; gap: 8px; align-items: center; }
 .team-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
