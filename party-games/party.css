@@ -1,0 +1,61 @@
+/* Party Games — shared look (matches architshrivastava.in: charcoal + gold) */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+:root {
+  --ink: #0d0f14; --ink2: #13161e; --ink3: #1c2130; --surface: #1e2436;
+  --line: rgba(255,255,255,0.08); --line2: rgba(255,255,255,0.14);
+  --gold: #c9a84c; --gold2: #e8c96d; --gold-dim: rgba(201,168,76,0.14);
+  --text: #eef0f5; --text2: #9ba3b8; --text3: #6b7389;
+  --ok: #4fd18b; --ok-dim: rgba(79,209,139,0.15); --bad: #ff6b6b; --bad-dim: rgba(255,107,107,0.14);
+  --a: #e45a5a; --b: #3d8fe0; --c: #e9a630; --d: #3fb77a;
+  --radius: 10px; --tr: 0.2s cubic-bezier(0.4,0,0.2,1);
+  --font: 'DM Sans', system-ui, sans-serif; --serif: 'Cormorant Garamond', Georgia, serif;
+  --emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+html.light {
+  --ink: #f8f9fb; --ink2: #eef0f7; --ink3: #e2e6f0; --surface: #ffffff;
+  --line: rgba(0,0,0,0.09); --line2: rgba(0,0,0,0.16);
+  --gold: #8a5e10; --gold2: #6b4808; --gold-dim: rgba(138,94,16,0.1);
+  --text: #0d0f14; --text2: #3a3f58; --text3: #72778e;
+  --ok: #1d7a4a; --ok-dim: rgba(29,122,74,0.12); --bad: #c0392b; --bad-dim: rgba(192,57,43,0.1);
+}
+html, body { height: 100%; }
+body { font-family: var(--font); background: var(--ink); color: var(--text); line-height: 1.55; font-size: 16px; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+::selection { background: var(--gold); color: #000; }
+[hidden] { display: none !important; }
+
+/* Top bar */
+.pg-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(16px, 4vw); background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.pg-logo { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text2); }
+.pg-logo .mark { width: 32px; height: 32px; border-radius: 2px; background: var(--gold); color: #000; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+.pg-bar-right { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line2); background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); transition: var(--tr); flex: none; }
+.icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+.icon-btn:focus-visible, .btn:focus-visible, .chip:focus-visible, .opt:focus-visible, .game-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.icon-sun { display: none; } html.light .icon-sun { display: block; } html.light .icon-moon { display: none; }
+
+/* Type */
+h1, h2, .serif { font-family: var(--serif); font-weight: 700; line-height: 1.05; letter-spacing: -0.3px; }
+h1 { font-size: clamp(36px, 6vw, 60px); }
+h2 { font-size: clamp(28px, 4vw, 42px); }
+.muted { color: var(--text2); }
+.small { font-size: 14px; color: var(--text3); }
+
+/* Buttons and chips */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 8px; border: 1px solid var(--line2); background: var(--surface); font-weight: 600; font-size: 15px; cursor: pointer; transition: var(--tr); text-align: center; }
+.btn:hover { border-color: var(--gold); }
+.btn.primary { background: var(--gold); color: #000; border-color: var(--gold); }
+.btn.primary:hover { background: var(--gold2); }
+.btn.ghost { background: transparent; }
+.btn.block { display: flex; width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 10px 16px; border-radius: 99px; border: 1px solid var(--line2); background: var(--surface); cursor: pointer; font-size: 15px; font-weight: 500; transition: var(--tr); }
+.chip[aria-pressed="true"] { background: var(--gold); color: #000; border-color: var(--gold); }
+input[type="text"] { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line2); background: var(--surface); font-size: 16px; }
+input[type="text"]:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
