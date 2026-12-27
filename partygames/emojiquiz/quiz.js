@@ -218,7 +218,10 @@
     box.innerHTML = `<div class="opts">${G.opts.map((o, i) => clickable
       ? `<button class="opt" data-o="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`
       : `<div class="opt" style="cursor:default"><span class="k">${'ABCD'[i]}</span>${esc(o)}</div>`).join('')}</div>`;
-    if (clickable) box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => soloAnswer(Number(b.dataset.o)));
+    if (clickable) {
+      box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => soloAnswer(Number(b.dataset.o)));
+      const r = document.getElementById('revealBtn'); if (r) r.remove();   // with options open, pick one
+    }
     const b = document.getElementById('optsBtn'); if (b) b.disabled = true;
     paintWorth();
   }
