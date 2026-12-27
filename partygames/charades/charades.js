@@ -161,7 +161,7 @@
         <div>
           <span class="field-label">Who's playing?</span>
           <div class="modes">
-            <button type="button" class="mode" data-who="family" aria-pressed="${S.who === 'family'}"><span class="ic">👨‍👩‍👧‍👦</span><span class="txt"><b>Family</b><span>Each turn, pick a kids' title or a Bollywood one.</span></span></button>
+            <button type="button" class="mode" data-who="family" aria-pressed="${S.who === 'family'}"><span class="ic">🎉</span><span class="txt"><b>Family</b><span>Each turn, pick a kids' title or a Bollywood one.</span></span></button>
             <button type="button" class="mode" data-who="adults" aria-pressed="${S.who === 'adults'}"><span class="ic">🎬</span><span class="txt"><b>Adults</b><span>Bollywood films and songs.</span></span></button>
             <button type="button" class="mode" data-who="kids" aria-pressed="${S.who === 'kids'}"><span class="ic">🧒</span><span class="txt"><b>Kids</b><span>Animals, birds, actions, jobs, sports and cartoons.</span></span></button>
           </div>
@@ -273,8 +273,12 @@
                  : `<button class="btn primary" id="actorBtn">I'm the actor</button>`}
       </div>
       ${scoreStrip()}
-      <p class="keys"><kbd>Enter</kbd> I'm the actor</p>`,
-      e => { if (!family && (e.key === 'Enter' || e.key === ' ')) { pickAndPeek(); return true; } });
+      <p class="keys">${family ? '<kbd>K</kbd> kids\' title · <kbd>B</kbd> Bollywood title' : '<kbd>Enter</kbd> I\'m the actor'}</p>`,
+      e => {
+        if (family && (e.key === 'k' || e.key === 'K')) { G.turn.which = 'kids'; pickAndPeek(); return true; }
+        if (family && (e.key === 'b' || e.key === 'B')) { G.turn.which = 'adults'; pickAndPeek(); return true; }
+        if (!family && (e.key === 'Enter' || e.key === ' ')) { pickAndPeek(); return true; }
+      });
     if (family) app.querySelectorAll('[data-pile]').forEach(b => b.onclick = () => { G.turn.which = b.dataset.pile; pickAndPeek(); });
     else document.getElementById('actorBtn').onclick = pickAndPeek;
     document.getElementById('quitBtn').onclick = () => { if (confirm('End the game now and show the scores?')) endScreen(); };
