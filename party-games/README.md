@@ -1,0 +1,87 @@
+# Party Games
+
+Browser party games at `/party-games/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+
+```
+party-games/
+  index.html                  the games menu, plus "Join a game room"
+  party.css                   shared look (charcoal and gold, light/dark)
+  bollywood-emoji-quiz/
+    index.html                the quiz page (setup, play, scores)
+    questions.js              the question bank: one line per question
+    quiz.js                   setup, host mode and solo mode
+    room.js                   game room mode (players answer on their phones)
+    quiz.css
+api/party-config.js           hands the game room its Firebase web settings
+```
+
+## Adding questions
+
+Open `bollywood-emoji-quiz/questions.js`, copy a line and change it. The comment at the top explains each field.
+Use `+`, `=`, `×`, `&` and `,` between emoji groups (with spaces around them), and `{से}` for Hindi or English letters.
+
+## Game modes
+
+- **Host a group**: one screen (TV or laptop). Teams shout answers; the host taps Hint, Reveal, then the team that got it. 10 points, or 5 after a hint.
+- **Solo**: one phone, pick from four titles. Best score is kept on that phone.
+- **Game room**: the big screen shows a 4-letter code and a QR code. Players open `architshrivastava.in/party-games`, tap Join and answer on their phones.
+  Right answer: 10 points (5 if the hint was showing), plus 5, 3 and 1 for the first three right answers.
+
+Keyboard on the big screen: `H` hint, `Space` reveal / next, `1`–`4` give points to a team, `0` nobody, `F` full screen.
+
+## Switching on the game room (Firebase)
+
+Host mode and Solo work without this. The game room needs a Firebase Realtime Database (free Spark plan is plenty).
+
+1. In the [Firebase console](https://console.firebase.google.com/), open the project you want to use (the Party Games app's project is fine) or create one.
+2. **Build → Realtime Database → Create database**. Pick a location (asia-southeast1 is closest to India) and start in **locked mode**.
+3. In the database's **Rules** tab, paste the rules below and **Publish**.
+4. **Project settings → General → Your apps → Add app → Web (</>)**. Give it a name like "architshrivastava.in". You don't need Firebase Hosting. Copy the values from the `firebaseConfig` it shows.
+5. In **Vercel → archit-portfolio → Settings → Environment Variables**, add these for Production and Preview:
+
+   | Name | Value from firebaseConfig |
+   |---|---|
+   | `FIREBASE_API_KEY` | apiKey |
+   | `FIREBASE_AUTH_DOMAIN` | authDomain |
+   | `FIREBASE_DATABASE_URL` | databaseURL |
+   | `FIREBASE_PROJECT_ID` | projectId |
+   | `FIREBASE_APP_ID` | appId |
+
+6. Deploy again. Opening `/api/party-config` should now show the settings, and Game room will work.
+
+Firebase web settings are meant to be public (every Firebase website ships them to the browser). What protects the data is the rules:
+
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "emojiQuizRooms": {
+      "$code": {
+        ".validate": "$code.matches(/^[A-Z]{4}$/)",
+        ".read": true,
+        ".write": "!data.exists() || data.child('createdAt').val() > now - 21600000",
+        "players": {
+          "$pid": {
+            ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 16"
+          }
+        },
+        "answers": {
+          "$i": {
+            "$pid": {
+              ".validate": "newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 3"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Rooms can only be changed for 6 hours after they're made. Old rooms stay in the database; they're tiny, but you can delete `emojiQuizRooms` from the console now and then.
+
+## Testing the game room without Firebase
+
+Add `?backend=local` to the quiz address, e.g. `/party-games/bollywood-emoji-quiz/?backend=local`.
+Rooms then work between tabs of the same browser only: start a room in one tab and join from another tab with `?join=CODE&backend=local`.
