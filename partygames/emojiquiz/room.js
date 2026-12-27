@@ -117,7 +117,7 @@ window.EQRoom = (() => {
           <span class="field-label" id="pCount">Players</span>
           <div class="plist" id="plist"></div>
           <button class="btn primary block" id="startBtn" disabled style="min-height:56px;font-size:18px;margin-top:8px">Start the game</button>
-          <p class="small">${H.qs.length} questions · ${H.settings.cat === 'mixed' ? 'films and songs' : H.settings.cat === 'movie' ? 'films' : 'songs'}${H.settings.timer ? ` · ${H.settings.timer} seconds each` : ''}. Fastest right answers earn a bonus.</p>
+          <p class="small">${H.qs.length} questions · ${H.settings.cat === 'mixed' ? 'films and songs' : H.settings.cat === 'movie' ? 'films' : 'songs'}${H.settings.timer ? ` · ${H.settings.timer} seconds each` : ''}. Players type the title, or open four options for half the points. Fastest right answers earn a bonus.</p>
         </div>
       </div>`, e => { if ((e.key === ' ' || e.key === 'Enter') && playerCount()) { question(0); return true; } });
     document.getElementById('startBtn').onclick = () => question(0);
@@ -150,10 +150,10 @@ window.EQRoom = (() => {
       <div class="timebar" id="timebar" hidden><i></i></div>
       <div class="clue">${E_.clueHTML(q.clue)}</div>
       <div id="hintArea"></div>
-      <div class="opts">${H.opts.map((o, k) => `<div class="opt" style="cursor:default"><span class="k">${'ABCD'[k]}</span>${E_.esc(o)}</div>`).join('')}</div>
+      <p class="answered">Type the title on your phone, or tap Show options there for half the points.</p>
       <p class="answered" id="answered"></p>
       <div class="controls">
-        <button class="btn" id="hintBtn">💡 Hint</button>
+        <button class="btn" id="hintBtn">💡 Hint <small class="cost">halves points</small></button>
         <button class="btn primary" id="revealBtn">Show answer</button>
       </div>
       <p class="keys"><kbd>H</kbd> hint · <kbd>Space</kbd> show answer · <kbd>F</kbd> full screen</p>`,
@@ -171,7 +171,8 @@ window.EQRoom = (() => {
   function onAnswers(a) {
     if (H.revealed) return;
     for (const [pid, v] of Object.entries(a)) {
-      if (!H.arrivals.some(x => x.pid === pid) && v && Number.isInteger(v.c)) H.arrivals.push({ pid, c: v.c, hint: H.hint });
+      if (H.arrivals.some(x => x.pid === pid) || !v) continue;
+      if (Number.isInteger(v.c) || (typeof v.t === 'string' && v.t.trim())) H.arrivals.push({ pid, c: Number.isInteger(v.c) ? v.c : null, t: v.t || '', o: !!v.o, hint: H.hint });
     }
     paintAnswered();
     if (playerCount() && H.arrivals.length >= playerCount()) setTimeout(() => { if (!H.revealed) reveal(); }, 900);
@@ -192,27 +193,27 @@ window.EQRoom = (() => {
     if (H.revealed) return;
     H.revealed = true;
     const E_ = E(), q = H.qs[H.i], right = H.opts.indexOf(q.answer);
+    const isRight = a => a.c != null ? a.c === right : E_.titleMatch(a.t, q.answer);
     E_.timer.stop();
-    // Score: 10 for right (5 if the hint was showing), plus a bonus for the first three right answers.
+    // Score: 20 for right, halved if the hint was showing and halved again if that player opened the options,
+    // plus a bonus for the first three right answers.
     let rank = 0; const got = [], upd = {};
     for (const a of H.arrivals) {
       const p = H.players[a.pid]; if (!p) continue;
-      const ok = a.c === right;
-      const pts = ok ? (a.hint ? 5 : 10) + (SPEED_BONUS[rank] || 0) : 0;
+      const ok = isRight(a);
+      const pts = ok ? E_.worth(a.hint, a.o) + (SPEED_BONUS[rank] || 0) : 0;
       if (ok) { rank++; got.push({ name: p.name, pts }); }
       upd[`players/${a.pid}/score`] = (p.score || 0) + pts;
-      upd[`players/${a.pid}/last`] = { i: H.i, ok, pts, c: a.c };
+      upd[`players/${a.pid}/last`] = { i: H.i, ok, pts };
     }
     if (!got.length) H.missed.push(q.id);
     upd.state = { phase: 'reveal', i: H.i, total: H.qs.length, qid: q.id, opts: H.opts, right, answer: q.answer, meta: E_.metaText(q), cat: q.cat };
     await db.update(`${ROOT}/${H.code}`, upd);
-    const counts = H.opts.map((_, k) => H.arrivals.filter(a => a.c === k).length);
     const last = H.i + 1 >= H.qs.length;
     E_.show(`
       <div class="qbar"><span>Question ${H.i + 1} of ${H.qs.length} · <span class="cat">${E_.catLabel(q)}</span> · code <b>${H.code}</b></span></div>
       <div class="clue" style="flex:none;min-height:0">${E_.clueHTML(q.clue)}</div>
       <div class="answer"><div class="title">${E_.esc(q.answer)}</div><div class="meta">${E_.esc(E_.metaText(q))}</div></div>
-      <div class="opts">${H.opts.map((o, k) => `<div class="opt ${k === right ? 'right' : 'dim'}" style="cursor:default"><span class="k">${'ABCD'[k]}</span>${E_.esc(o)}<span class="n">${counts[k]}</span></div>`).join('')}</div>
       <div class="got">${got.length ? got.map(g => `<span>${E_.esc(g.name)} +${g.pts}</span>`).join('') : '<span class="none">Nobody got this one</span>'}</div>
       <div class="controls"><button class="btn primary" id="nextBtn">${last ? 'Final scores' : (H.i + 1) % E_.ROUND === 0 ? 'Scores so far' : 'Next question'}</button></div>
       <p class="keys"><kbd>Space</kbd> next</p>`,
@@ -288,7 +289,7 @@ window.EQRoom = (() => {
     };
   }
   function play(code, pid, name) {
-    P = { code, pid, name, state: null, players: {}, picked: {} };
+    P = { code, pid, name, state: null, players: {}, picked: {}, optsOpen: {}, draft: {}, painted: null };
     const base = `${ROOT}/${code}`;
     subs.push(db.on(`${base}/state`, s => { P.state = s; paintPlayer(); }));
     subs.push(db.on(`${base}/players`, p => { P.players = p || {}; if (P.state && P.state.phase !== 'question') paintPlayer(); }));
@@ -307,20 +308,7 @@ window.EQRoom = (() => {
     const E_ = E(), s = P.state, st = standing();
     if (!s) return E_.show(`<div class="phone-wrap"><div class="big-msg"><div class="em">🚪</div><h2>This game room has closed</h2><a class="btn primary" href="/partygames/emojiquiz/">Back to the quiz</a></div></div>`);
     if (s.phase === 'lobby') return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">🍿</div><h2>You're in, ${E_.esc(P.name)}!</h2><p class="muted">Watch the big screen. The game starts soon.</p></div></div>`);
-    if (s.phase === 'question') {
-      const q = E_.byId(s.qid);
-      const mine = P.picked[s.i];
-      return E_.show(`
-        <div class="phone-wrap">
-          ${youBar(st)}
-          <div class="qbar"><span>Question ${s.i + 1} of ${s.total}</span><span class="cat">${s.cat === 'song' ? 'Song' : 'Film'}</span></div>
-          <div class="clue small">${q ? E_.clueHTML(q.clue) : ''}</div>
-          ${s.hint && q ? `<div class="hintbox" style="font-size:16px">💡 ${E_.esc(q.hint)}</div>` : ''}
-          <div class="opts">${s.opts.map((o, k) => `<button class="opt ${mine === k ? 'picked' : ''} ${mine != null && mine !== k ? 'dim' : ''}" data-k="${k}" ${mine != null ? 'disabled' : ''}><span class="k">${'ABCD'[k]}</span>${E_.esc(o)}</button>`).join('')}</div>
-          ${mine != null ? `<p class="feedback" style="color:var(--text2);font-size:18px">Answer locked. Watch the big screen.</p>` : ''}
-        </div>`);
-      // fallthrough handled below
-    }
+    if (s.phase === 'question') return paintQuestion(s, st);
     if (s.phase === 'reveal') {
       const last = st.last && st.last.i === s.i ? st.last : null;
       const ok = last && last.ok;
@@ -337,15 +325,60 @@ window.EQRoom = (() => {
     if (s.phase === 'board') return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">📊</div><h2>You're ${ordinal(st.rank || st.of)} with ${st.score}</h2><p class="muted">Scores are on the big screen. More questions coming up.</p></div></div>`);
     if (s.phase === 'end') { off(); return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">${st.rank === 1 ? '🏆' : '🎬'}</div><h2>${st.rank === 1 ? 'You won!' : `You finished ${ordinal(st.rank)}`}</h2><p class="muted">${st.score} points. Thanks for playing!</p><a class="btn primary" href="/partygames/emojiquiz/">Play another game</a></div></div>`); }
   }
-  // Answer taps (delegated, so repaints keep working)
-  document.addEventListener('click', async e => {
+  // Phone question screen. Repaints only when the question changes, so typing isn't wiped.
+  function paintQuestion(s, st) {
+    const E_ = E(), q = E_.byId(s.qid);
+    const mine = P.picked[s.i], open = !!P.optsOpen[s.i];
+    const worth = E_.worth(!!s.hint, open);
+    const hintHTML = s.hint && q ? `<div class="hintbox" style="font-size:16px">💡 ${E_.esc(q.hint)}</div>` : '';
+    const key = `${s.i}|${open}|${mine ? 1 : 0}`;
+    if (P.painted === key && document.getElementById('pq')) {
+      document.getElementById('pHint').innerHTML = hintHTML;
+      const w = document.getElementById('pWorth'); if (w) w.innerHTML = `Worth <b>${worth}</b> points`;
+      return;
+    }
+    P.painted = key;
+    let body;
+    if (mine) {
+      body = `<p class="feedback" style="color:var(--text2);font-size:18px">Locked in: <b style="color:var(--text)">${E_.esc(mine.text)}</b><br>Watch the big screen.</p>`;
+    } else if (open) {
+      body = `<p class="worth" id="pWorth">Worth <b>${worth}</b> points</p>
+        <div class="opts">${s.opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span>${E_.esc(o)}</button>`).join('')}</div>`;
+    } else {
+      body = `<p class="worth" id="pWorth">Worth <b>${worth}</b> points</p>
+        <form id="guessForm" autocomplete="off" style="display:flex;flex-direction:column;gap:10px">
+          <input type="text" id="pGuess" maxlength="60" placeholder="Type the ${s.cat === 'song' ? 'song' : 'film'} title" aria-label="Your answer" value="${E_.esc(P.draft[s.i] || '')}"/>
+          <button class="btn primary block" type="submit">Lock in my answer</button>
+        </form>
+        <button class="btn block" id="pOpts">🔤 Show options <small class="cost">halves your points</small></button>`;
+    }
+    E_.show(`
+      <div class="phone-wrap" id="pq">
+        ${youBar(st)}
+        <div class="qbar"><span>Question ${s.i + 1} of ${s.total}</span><span class="cat">${s.cat === 'song' ? 'Song' : 'Film'}</span></div>
+        <div class="clue small">${q ? E_.clueHTML(q.clue) : ''}</div>
+        <div id="pHint">${hintHTML}</div>
+        ${body}
+      </div>`);
+    const g = document.getElementById('pGuess');
+    if (g) g.addEventListener('input', () => { P.draft[s.i] = g.value; });
+    const f = document.getElementById('guessForm');
+    if (f) f.onsubmit = e => { e.preventDefault(); const t = g.value.trim(); if (t) send(s.i, { t }, t); else g.focus(); };
+    const ob = document.getElementById('pOpts');
+    if (ob) ob.onclick = () => { P.optsOpen[s.i] = true; paintPlayer(); };
+  }
+  async function send(i, ans, text) {
+    if (P.picked[i]) return;
+    P.picked[i] = { text }; paintPlayer();
+    try { await db.set(`${ROOT}/${P.code}/answers/${i}/${P.pid}`, { ...ans, o: !!P.optsOpen[i] }); }
+    catch (x) { delete P.picked[i]; P.painted = null; paintPlayer(); }
+  }
+  // Option taps (delegated, so repaints keep working)
+  document.addEventListener('click', e => {
     const b = e.target.closest('[data-k]');
     if (!b || !P || !P.state || P.state.phase !== 'question') return;
-    const i = P.state.i, k = Number(b.dataset.k);
-    if (P.picked[i] != null) return;
-    P.picked[i] = k; paintPlayer();
-    try { await db.set(`${ROOT}/${P.code}/answers/${i}/${P.pid}`, { c: k }); }
-    catch (x) { delete P.picked[i]; paintPlayer(); }
+    const k = Number(b.dataset.k);
+    send(P.state.i, { c: k }, P.state.opts[k]);
   });
 
   return { host, join, leave: off };

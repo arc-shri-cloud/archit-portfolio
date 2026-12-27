@@ -120,3 +120,8 @@ body { display: flex; flex-direction: column; min-height: 100%; }
 .you { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--text2); }
 .you b { color: var(--text); }
 .notice { padding: 12px 14px; border-radius: 10px; background: var(--bad-dim); color: var(--text); font-size: 15px; }
+
+/* Help buttons and points */
+.btn .cost { font-weight: 500; font-size: 12px; opacity: 0.75; }
+.worth { text-align: center; font-size: 15px; color: var(--text2); }
+.worth b { color: var(--gold2); font-size: 18px; }

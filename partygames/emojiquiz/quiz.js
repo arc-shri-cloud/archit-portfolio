@@ -40,6 +40,27 @@
     const p = store.get('eq-played', []);
     if (!p.includes(id)) { p.push(id); store.set('eq-played', p); }
   }
+  // Forgiving match for typed titles: Hindi spelled in English varies a lot
+  // (Kaho Na / Kaho Naa, Nahin / Nahi), so compare simplified spellings and allow small slips.
+  function simplify(t) {
+    return String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '')
+      .replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/w/g, 'v').replace(/z/g, 'j').replace(/ph/g, 'f')
+      .replace(/([bcdfgjkpt])h/g, '$1').replace(/(.)\1+/g, '$1').replace(/n(?=[^aeiou]|$)/g, '').replace(/[aeiou]+/g, 'a');
+  }
+  function distance(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = d[0]; d[0] = i;
+      for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; }
+    }
+    return d[b.length];
+  }
+  function titleMatch(guess, answer) {
+    const g = simplify(guess), a = simplify(answer);
+    if (!g || g.length < 2) return false;
+    if (g === a) return true;
+    return distance(g, a) <= Math.max(1, Math.floor(a.length * 0.2));
+  }
   // Four titles: the answer plus three others from the same category.
   function optionsFor(q) {
     const others = shuffle(QUESTIONS.filter(x => x.cat === q.cat && x.id !== q.id)).slice(0, 3);
@@ -116,7 +137,7 @@
           <div class="modes">
             <button type="button" class="mode" data-mode="host" aria-pressed="${S.mode === 'host'}"><span class="ic">📺</span><span class="txt"><b>Host a group</b><span>One screen. Teams shout answers, you tap who got it.</span></span></button>
             <button type="button" class="mode" data-mode="room" aria-pressed="${S.mode === 'room'}"><span class="ic">📲</span><span class="txt"><b>Game room</b><span>Show a code. Everyone joins and answers on their phone.</span></span></button>
-            <button type="button" class="mode" data-mode="solo" aria-pressed="${S.mode === 'solo'}"><span class="ic">🙋</span><span class="txt"><b>Solo</b><span>Play on your own. Pick from four titles.</span></span></button>
+            <button type="button" class="mode" data-mode="solo" aria-pressed="${S.mode === 'solo'}"><span class="ic">🙋</span><span class="txt"><b>Solo</b><span>Play on your own. Show four titles if you're stuck.</span></span></button>
           </div>
         </div>
         <div><span class="field-label">Category</span>${chips('cat', [['mixed', 'Mixed'], ['movie', 'Films'], ['song', 'Songs']], S.cat)}</div>
@@ -183,23 +204,48 @@
   const scoreStrip = () => `<div class="scores">${S.teams.map((t, i) =>
     `<div class="s"><span><span class="team-dot" style="display:inline-block;background:${TEAM_COLORS[i]};margin-right:8px"></span>${esc(t)}</span><b>${G.scores[i]}</b></div>`).join('')}</div>`;
 
+  // Points: 20 for a right answer, halved for each help used (hint, options): 20, 10 or 5.
+  const BASE = 20;
+  const worth = (hint, opts) => BASE / (hint ? 2 : 1) / (opts ? 2 : 1);
+  const helpButtons = () => `
+        <button class="btn" id="hintBtn">💡 Hint <small class="cost">halves points</small></button>
+        <button class="btn" id="optsBtn">🔤 Show options <small class="cost">halves points</small></button>`;
+  const worthNote = () => `<p class="worth" id="worth">Worth <b>${worth(G.hint, G.optsShown)}</b> points</p>`;
+  function paintWorth() { const w = document.getElementById('worth'); if (w) w.innerHTML = `Worth <b>${worth(G.hint, G.optsShown)}</b> points`; }
+  function showOptions(clickable) {
+    if (G.optsShown) return; G.optsShown = true;
+    const box = document.getElementById('optsArea');
+    box.innerHTML = `<div class="opts">${G.opts.map((o, i) => clickable
+      ? `<button class="opt" data-o="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`
+      : `<div class="opt" style="cursor:default"><span class="k">${'ABCD'[i]}</span>${esc(o)}</div>`).join('')}</div>`;
+    if (clickable) {
+      box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => soloAnswer(Number(b.dataset.o)));
+      const r = document.getElementById('revealBtn'); if (r) r.remove();   // with options open, pick one
+    }
+    const b = document.getElementById('optsBtn'); if (b) b.disabled = true;
+    paintWorth();
+  }
+
   function hostQuestion() {
-    const q = cur(); G.hint = false; markPlayed(q.id);
+    const q = cur(); G.hint = false; G.optsShown = false; G.opts = optionsFor(q); markPlayed(q.id);
     show(`
       ${qbar(q)}
       <div class="clue">${clueHTML(q.clue)}</div>
       <div id="hintArea"></div>
-      <div class="controls">
-        <button class="btn" id="hintBtn">💡 Hint</button>
+      <div id="optsArea"></div>
+      ${worthNote()}
+      <div class="controls">${helpButtons()}
         <button class="btn primary" id="revealBtn">Reveal answer</button>
       </div>
       ${scoreStrip()}
-      <p class="keys"><kbd>H</kbd> hint · <kbd>Space</kbd> reveal · <kbd>F</kbd> full screen</p>`,
+      <p class="keys"><kbd>H</kbd> hint · <kbd>O</kbd> options · <kbd>Space</kbd> reveal · <kbd>F</kbd> full screen</p>`,
       e => {
         if (e.key === 'h' || e.key === 'H') { showHint(); return true; }
+        if (e.key === 'o' || e.key === 'O') { showOptions(false); return true; }
         if (e.key === ' ' || e.key === 'Enter') { hostReveal(); return true; }
       });
     document.getElementById('hintBtn').onclick = showHint;
+    document.getElementById('optsBtn').onclick = () => showOptions(false);
     document.getElementById('revealBtn').onclick = hostReveal;
     timer.start(S.timer, hostReveal);
   }
@@ -208,15 +254,20 @@
     const q = cur();
     document.getElementById('hintArea').innerHTML = `<div class="hintbox">💡 ${esc(q.hint)}${q.cat === 'song' ? ` · <b>${esc(q.film)}</b> (${q.year})` : ` · <b>${q.year}</b>`}</div>`;
     const b = document.getElementById('hintBtn'); if (b) b.disabled = true;
+    paintWorth();
+  }
+  function usedText() {
+    const u = [G.hint && 'the hint', G.optsShown && 'the options'].filter(Boolean);
+    return u.length ? ` ${u.join(' and ')} ${u.length > 1 ? 'were' : 'was'} used, so it's worth ${worth(G.hint, G.optsShown)}.` : '';
   }
   function hostReveal() {
     timer.stop();
-    const q = cur(), pts = G.hint ? 5 : 10;
+    const q = cur(), pts = worth(G.hint, G.optsShown);
     show(`
       ${qbar(q)}
       <div class="clue" style="flex:none;min-height:0">${clueHTML(q.clue)}</div>
       <div class="answer"><div class="title">${esc(q.answer)}</div><div class="meta">${esc(metaText(q))}</div></div>
-      <p class="award-label">Who got it?${G.hint ? ' The hint was used, so it\'s worth 5.' : ''}</p>
+      <p class="award-label">Who got it?${usedText().replace(/^ (.)/, (m, c) => ' ' + c.toUpperCase())}</p>
       <div class="award">
         ${S.teams.map((t, i) => `<button class="btn" data-team="${i}" style="border-color:${TEAM_COLORS[i]}">${esc(t)}<small>+${pts}</small></button>`).join('')}
         <button class="btn ghost" data-team="-1">Nobody</button>
@@ -232,7 +283,7 @@
   }
   function award(t) {
     const q = cur();
-    if (t >= 0) G.scores[t] += G.hint ? 5 : 10;
+    if (t >= 0) G.scores[t] += worth(G.hint, G.optsShown);
     G.results.push({ id: q.id, ok: t >= 0, by: t });
     G.i++;
     if (G.i >= G.qs.length) return endScreen();
@@ -303,7 +354,7 @@
 
   /* ── solo mode ── */
   function soloQuestion() {
-    const q = cur(); G.hint = false; G.opts = optionsFor(q); markPlayed(q.id);
+    const q = cur(); G.hint = false; G.optsShown = false; G.opts = optionsFor(q); markPlayed(q.id);
     show(`
       <div class="qbar">
         <span>Question ${G.i + 1} of ${G.qs.length} · <span class="cat">${catLabel(q)}</span></span>
@@ -312,40 +363,68 @@
       <div class="timebar" id="timebar" hidden><i></i></div>
       <div class="clue small">${clueHTML(q.clue)}</div>
       <div id="hintArea"></div>
-      <div class="opts">${G.opts.map((o, i) => `<button class="opt" data-o="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div>
-      <div class="controls" id="soloCtl"><button class="btn ghost" id="hintBtn">💡 Hint (halves the points)</button><span class="timer" id="timer" hidden></span></div>`,
+      <div id="optsArea"></div>
+      ${worthNote()}
+      <div class="controls" id="soloCtl">${helpButtons()}
+        <button class="btn primary" id="revealBtn">I know it, show answer</button>
+        <span class="timer" id="timer" hidden></span>
+      </div>`,
       e => {
-        const i = 'abcd1234'.indexOf(e.key.toLowerCase()) % 4;
-        if (i >= 0 && 'abcd1234'.includes(e.key.toLowerCase())) { soloAnswer(i); return true; }
-        if (e.key === 'h' || e.key === 'H') { showHint(); return true; }
+        const k = e.key.toLowerCase();
+        if (G.optsShown && 'abcd'.includes(k) && k.length === 1) { soloAnswer('abcd'.indexOf(k)); return true; }
+        if (k === 'h') { showHint(); return true; }
+        if (k === 'o') { showOptions(true); return true; }
       });
-    app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => soloAnswer(Number(b.dataset.o)));
     document.getElementById('hintBtn').onclick = showHint;
-    timer.start(S.timer, () => soloAnswer(-1));
+    document.getElementById('optsBtn').onclick = () => showOptions(true);
+    document.getElementById('revealBtn').onclick = soloSelfCheck;
+    G.timeUp = false;
+    timer.start(S.timer, () => { G.timeUp = true; G.optsShown ? soloAnswer(-1) : soloFinish(false, -1); });
+  }
+  // Answered in their head: show the answer and let them say whether they had it.
+  function soloSelfCheck() {
+    if (G.done) return;
+    timer.stop();
+    const q = cur();
+    document.getElementById('optsArea').innerHTML = '';
+    document.getElementById('soloCtl').innerHTML = `
+      <div style="width:100%;display:flex;flex-direction:column;gap:12px;align-items:center">
+        <div class="answer"><div class="title" style="font-size:clamp(28px,7vw,48px)">${esc(q.answer)}</div><div class="meta">${esc(metaText(q))}</div></div>
+        <p class="muted">Did you get it?</p>
+        <div class="controls"><button class="btn primary" id="gotIt">Yes, I got it</button><button class="btn" id="missed">No</button></div>
+      </div>`;
+    document.getElementById('gotIt').onclick = () => soloFinish(true, -1);
+    document.getElementById('missed').onclick = () => soloFinish(false, -1);
+    keyHandler = e => { const k = e.key.toLowerCase(); if (k === 'y') { soloFinish(true, -1); return true; } if (k === 'n') { soloFinish(false, -1); return true; } };
   }
   function soloAnswer(i) {
     if (G.done) return;
     timer.stop();
-    const q = cur(), ok = i >= 0 && G.opts[i] === q.answer, pts = ok ? (G.hint ? 5 : 10) : 0;
-    G.score += pts; G.streak = ok ? G.streak + 1 : 0; G.best = Math.max(G.best, G.streak);
-    G.results.push({ id: q.id, ok });
-    const sc = document.getElementById('soloScore');
-    if (sc) sc.innerHTML = `Score <b style="color:var(--text)">${G.score}</b>${G.streak > 1 ? ` · 🔥 ${G.streak}` : ''}`;
-    app.querySelectorAll('[data-o]').forEach((b, k) => {
+    const q = cur(), ok = i >= 0 && G.opts[i] === q.answer;
+    if (G.optsShown) app.querySelectorAll('[data-o]').forEach((b, k) => {
       b.disabled = true;
       if (G.opts[k] === q.answer) b.classList.add('right');
       else if (k === i) b.classList.add('wrong');
       else b.classList.add('dim');
     });
+    soloFinish(ok, i);
+  }
+  function soloFinish(ok, i) {
+    const q = cur(), pts = ok ? worth(G.hint, G.optsShown) : 0;
+    G.done = true;
+    G.score += pts; G.streak = ok ? G.streak + 1 : 0; G.best = Math.max(G.best, G.streak);
+    G.results.push({ id: q.id, ok });
+    const sc = document.getElementById('soloScore');
+    if (sc) sc.innerHTML = `Score <b style="color:var(--text)">${G.score}</b>${G.streak > 1 ? ` · 🔥 ${G.streak}` : ''}`;
+    const w = document.getElementById('worth'); if (w) w.remove();
     const last = G.i + 1 >= G.qs.length;
     document.getElementById('soloCtl').innerHTML = `
       <div style="width:100%;display:flex;flex-direction:column;gap:12px;align-items:center">
-        <p class="feedback ${ok ? 'ok' : 'no'}">${ok ? `Right! +${pts}${G.streak > 2 ? ` · 🔥 ${G.streak} in a row` : ''}` : i < 0 ? "Time's up" : 'Not this time'}</p>
+        <p class="feedback ${ok ? 'ok' : 'no'}">${ok ? `Right! +${pts}${G.streak > 2 ? ` · 🔥 ${G.streak} in a row` : ''}` : G.timeUp ? "Time's up" : 'Not this time'}</p>
         <p class="muted">${esc(q.answer)} · ${esc(metaText(q))}</p>
         <button class="btn primary" id="nextBtn" style="min-width:200px">${last ? 'See your score' : 'Next question'}</button>
       </div>`;
     const next = () => { G.done = false; G.i++; last ? endScreen() : soloQuestion(); };
-    G.done = true;
     document.getElementById('nextBtn').onclick = next;
     keyHandler = e => { if (e.key === ' ' || e.key === 'Enter') { next(); return true; } };
   }
@@ -358,7 +437,7 @@
   document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
 
   // Shared with room.js
-  window.EQ = { QUESTIONS, byId, esc, clueHTML, metaText, catLabel, optionsFor, markPlayed, timer, show, boardHTML, winnerLine, missedHTML, renderSetup, store, ROUND, setKeys: h => { keyHandler = h; } };
+  window.EQ = { BASE, worth, titleMatch, QUESTIONS, byId, esc, clueHTML, metaText, catLabel, optionsFor, markPlayed, timer, show, boardHTML, winnerLine, missedHTML, renderSetup, store, ROUND, setKeys: h => { keyHandler = h; } };
 
   /* ── start ── */
   const params = new URLSearchParams(location.search);
