@@ -22,12 +22,14 @@ Use `+`, `=`, `×`, `&` and `,` between emoji groups (with spaces around them), 
 
 ## Game modes
 
-- **Host a group**: one screen (TV or laptop). Teams shout answers; the host taps Hint, Reveal, then the team that got it. 10 points, or 5 after a hint.
-- **Solo**: one phone, pick from four titles. Best score is kept on that phone.
-- **Game room**: the big screen shows a 4-letter code and a QR code. Players open `architshrivastava.in/partygames`, tap Join and answer on their phones.
-  Right answer: 10 points (5 if the hint was showing), plus 5, 3 and 1 for the first three right answers.
+Points: 20 for a right answer, halved for each help used. The hint halves them and Show options halves them, so using both gives 5.
 
-Keyboard on the big screen: `H` hint, `Space` reveal / next, `1`–`4` give points to a team, `0` nobody, `F` full screen.
+- **Host a group**: one screen (TV or laptop). Teams shout answers; the host can tap Hint or Show options, then Reveal and the team that got it.
+- **Solo**: one phone. Tap "I know it" and say whether you had it, or open the four options and pick one. Best score is kept on that phone.
+- **Game room**: the big screen shows a 4-letter code and a QR code. Players open `architshrivastava.in/partygames`, tap Join, and type the title on their phone (spelling is forgiving) or open four options for half the points.
+  The first three right answers also get 5, 3 and 1 bonus points.
+
+Keyboard on the big screen: `H` hint, `O` show options, `Space` reveal / next, `1`–`4` give points to a team, `0` nobody, `F` full screen.
 
 ## Switching on the game room (Firebase)
 
@@ -69,7 +71,7 @@ Firebase web settings are meant to be public (every Firebase website ships them 
         "answers": {
           "$i": {
             "$pid": {
-              ".validate": "newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 3"
+              ".validate": "(newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 3) || (newData.child('t').isString() && newData.child('t').val().length <= 60)"
             }
           }
         }
