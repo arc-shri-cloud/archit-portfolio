@@ -14,7 +14,7 @@ partygames/
     quiz.css
   charades/
     index.html                Dumb Charades (one phone passed from actor to actor)
-    titles.js                 the title list: films, songs and kids' titles
+    titles.js                 the title list: Bollywood films, Hollywood films and kids' titles
     charades.js               setup, turns, timer and scores
     charades.css
 api/party-config.js           hands the game room its Firebase web settings
@@ -24,9 +24,9 @@ api/party-config.js           hands the game room its Firebase web settings
 
 One phone goes to each team's actor in turn. The actor presses and holds to see the title, starts the clock and acts while the team guesses out loud.
 
-- **Who's playing:** Adults (Bollywood films and songs, Easy, Mixed or Tough and classics), Kids (animals, birds, actions, jobs, sports, cartoons) or Family (each turn picks a kids' or a Bollywood title).
+- **Who's playing:** Adults (film names only, no songs: Bollywood, Hollywood or Both; Easy, Mixed or Tough and classics), Kids (animals, birds, actions, jobs, sports, cartoons) or Family (each turn picks a kids' title or a film).
 - **Points:** 20 if the team gets it in the first half of the time, 10 after. Each turn has one free Pass to a new title. On the result screen the host can take points back, or give 10 for a guess that came in just as time ran out.
-- **Titles:** add lines to `charades/titles.js`. Every film and song answer in the emoji quiz is also used, as a medium title. A phone avoids repeating titles until it has shown the whole pile.
+- **Titles:** add lines to `charades/titles.js`. Every film answer in the emoji quiz is also used, as a medium Bollywood title. A phone avoids repeating titles until it has shown the whole pile.
 - Keeps the screen awake during a game where the browser allows it, and beeps in the last 5 seconds (can be set to Silent).
 
 Keyboard: hold `Space` on the title button to peek, `S` start, `G` got it, `P` pass, `Enter` next.

@@ -3,12 +3,13 @@
   --------------------------
   One title per line inside each list. To add one, copy a line and change it.
 
-  ADULT_FILMS   [title, level]          level: 1 easy (everyone knows it), 2 medium, 3 tough or classic
-  ADULT_SONGS   [title, film, level]
+  ADULT_FILMS      Bollywood films: [title, level]   level: 1 easy (everyone knows it), 2 medium, 3 tough or classic
+  HOLLYWOOD_FILMS  Hollywood films: [title, level]
   KIDS          [title, kind]           kind: animal, bird, action, job, sport, film
 
-  The game also adds every film and song answer from the Bollywood Emoji Quiz
-  (emojiquiz/questions.js) as medium titles, so new quiz questions show up here too.
+  The game also adds every film answer from the Bollywood Emoji Quiz
+  (emojiquiz/questions.js) as a medium Bollywood title, so new quiz films show up here too.
+  Film names only, no songs.
   Keep titles family-friendly: kids play this.
 */
 window.CHARADES_TITLES = {
@@ -51,34 +52,33 @@ window.CHARADES_TITLES = {
     ["Shahenshah", 3], ["Sadma", 3], ["Kaala Patthar", 3], ["Mr. and Mrs. 55", 3]
   ],
 
-  ADULT_SONGS: [
-    ["Chaiyya Chaiyya", "Dil Se", 1], ["Tujhe Dekha To", "Dilwale Dulhania Le Jayenge", 1], ["Lungi Dance", "Chennai Express", 1],
-    ["Ek Do Teen", "Tezaab", 1], ["Yeh Dosti", "Sholay", 1], ["Badtameez Dil", "Yeh Jawaani Hai Deewani", 1],
-    ["Kajra Re", "Bunty Aur Babli", 1], ["Desi Girl", "Dostana", 1], ["Kun Faya Kun", "Rockstar", 2],
-    ["Chak De India", "Chak De India", 1], ["Masakali", "Delhi-6", 2], ["Tum Hi Ho", "Aashiqui 2", 1],
-    ["Gerua", "Dilwale", 2], ["Kesariya", "Brahmastra", 1], ["Naatu Naatu", "RRR", 1],
-    ["Jhoome Jo Pathaan", "Pathaan", 1], ["Malhari", "Bajirao Mastani", 2], ["Ghoomar", "Padmaavat", 1],
-    ["Dola Re Dola", "Devdas", 1], ["Mehndi Laga Ke Rakhna", "Dilwale Dulhania Le Jayenge", 1], ["Shava Shava", "Kabhi Khushi Kabhie Gham", 1],
-    ["Bole Chudiyan", "Kabhi Khushi Kabhie Gham", 1], ["Kuch Kuch Hota Hai", "Kuch Kuch Hota Hai", 1], ["Dil To Pagal Hai", "Dil To Pagal Hai", 1],
-    ["Koi Mil Gaya", "Kuch Kuch Hota Hai", 1], ["Tujhe Yaad Na Meri Aayi", "Kuch Kuch Hota Hai", 2], ["Kal Ho Naa Ho", "Kal Ho Naa Ho", 1],
-    ["It's the Time to Disco", "Kal Ho Naa Ho", 2], ["Pehla Nasha", "Jo Jeeta Wohi Sikandar", 2], ["Didi Tera Devar Deewana", "Hum Aapke Hain Koun", 2],
-    ["Tujh Mein Rab Dikhta Hai", "Rab Ne Bana Di Jodi", 2], ["Ainvayi Ainvayi", "Band Baaja Baaraat", 2], ["Balam Pichkari", "Yeh Jawaani Hai Deewani", 1],
-    ["London Thumakda", "Queen", 1], ["Gallan Goodiyaan", "Dil Dhadakne Do", 2], ["Kar Gayi Chull", "Kapoor & Sons", 2],
-    ["Zingaat", "Dhadak", 2], ["Senorita", "Zindagi Na Milegi Dobara", 2], ["Dhoom Machale", "Dhoom", 1],
-    ["Kabira", "Yeh Jawaani Hai Deewani", 2], ["Channa Mereya", "Ae Dil Hai Mushkil", 2], ["Apna Time Aayega", "Gully Boy", 1],
-    ["Kala Chashma", "Baar Baar Dekho", 1], ["Swag Se Swagat", "Tiger Zinda Hai", 1], ["Ilahi", "Yeh Jawaani Hai Deewani", 2],
-    ["Dilbaro", "Raazi", 2], ["Chammak Challo", "Ra.One", 1], ["Phir Bhi Dil Hai Hindustani", "Phir Bhi Dil Hai Hindustani", 2],
-    ["Yeh Jo Desh Hai Tera", "Swades", 2], ["Dard-e-Disco", "Om Shanti Om", 2], ["Tune Maari Entriyaan", "Gunday", 2],
-    ["Ghungroo", "War", 2], ["Jai Jai Shivshankar", "War", 2], ["Tera Ban Jaunga", "Kabir Singh", 2],
-    ["Raataan Lambiyan", "Shershaah", 1], ["What Jhumka", "Rocky Aur Rani Kii Prem Kahaani", 1], ["Chaleya", "Jawan", 1],
-    ["Mauja Hi Mauja", "Jab We Met", 1], ["Radha Kaise Na Jale", "Lagaan", 2], ["Taal Se Taal Mila", "Taal", 2],
-    ["Jiya Jale", "Dil Se", 2], ["Main Hoon Na", "Main Hoon Na", 2], ["Nagada Sang Dhol", "Goliyon Ki Raasleela Ram-Leela", 2],
-    ["Pal Pal Dil Ke Paas", "Blackmail", 3], ["Mere Sapno Ki Rani", "Aradhana", 3], ["Zindagi Ek Safar Hai Suhana", "Andaz", 3],
-    ["Chura Liya Hai Tumne Jo Dil Ko", "Yaadon Ki Baaraat", 3], ["Mehbooba Mehbooba", "Sholay", 2], ["Lag Ja Gale", "Woh Kaun Thi?", 3],
-    ["Pyar Hua Iqrar Hua", "Shree 420", 3], ["Mera Naam Chin Chin Chu", "Howrah Bridge", 3], ["O Haseena Zulfon Wali", "Teesri Manzil", 3],
-    ["Aao Twist Karein", "Bhoot Bungla", 3], ["Tamma Tamma Loge", "Thanedaar", 3], ["Hawa Hawai", "Mr. India", 2],
-    ["Ek Ladki Bheegi Bhaagi Si", "Chalti Ka Naam Gaadi", 3], ["Eena Meena Deeka", "Aasha", 3], ["Ajeeb Dastaan Hai Yeh", "Dil Apna Aur Preet Parai", 3],
-    ["Aaj Kal Tere Mere Pyar Ke Charche", "Brahmachari", 3], ["Bachna Ae Haseeno", "Hum Kisise Kum Naheen", 3], ["Yamma Yamma", "Shaan", 3]
+  HOLLYWOOD_FILMS: [
+    // ── easy ──
+    ["Titanic", 1], ["Avatar", 1], ["Jurassic Park", 1], ["The Lion King", 1], ["Home Alone", 1],
+    ["Harry Potter", 1], ["Spider-Man", 1], ["Batman", 1], ["Superman", 1], ["Iron Man", 1],
+    ["Avengers", 1], ["Frozen", 1], ["Toy Story", 1], ["Finding Nemo", 1], ["Jaws", 1],
+    ["Star Wars", 1], ["Pirates of the Caribbean", 1], ["The Jungle Book", 1], ["Kung Fu Panda", 1], ["Shrek", 1],
+    ["Mission Impossible", 1], ["Fast and Furious", 1], ["Transformers", 1], ["Black Panther", 1], 
+    ["King Kong", 1], ["Godzilla", 1], ["Mr. Bean's Holiday", 1], ["The Mummy", 1], ["Minions", 1],
+    ["Ice Age", 1], ["Madagascar", 1], ["Barbie", 1], ["Aladdin", 1], ["Cinderella", 1],
+    ["Beauty and the Beast", 1], ["Ratatouille", 2], ["Moana", 1], ["Night at the Museum", 1], ["Men in Black", 1],
+    // ── medium ──
+    ["The Matrix", 2], ["Inception", 2], ["Interstellar", 2], ["The Dark Knight", 2], ["Gladiator", 2],
+    ["Forrest Gump", 2], ["The Terminator", 2], ["Rocky", 2], ["Top Gun", 2], ["Ghostbusters", 2],
+    ["Back to the Future", 2], ["Indiana Jones", 2], ["E.T.", 2], ["The Lord of the Rings", 2], ["The Hunger Games", 2],
+    ["Twilight", 2], ["Mamma Mia", 2], ["The Karate Kid", 2], ["Mrs. Doubtfire", 2], ["The Mask", 2],
+    ["Life of Pi", 2], ["Jumanji", 2], ["Oppenheimer", 2], ["Joker", 2], ["Dune", 2],
+    ["Cast Away", 2], ["The Truman Show", 2], ["Pretty Woman", 2], ["Grease", 2],
+    ["Speed", 2], ["Armageddon", 2], ["Independence Day", 2], ["The Day After Tomorrow", 2], ["Tarzan", 2],
+    ["Charlie and the Chocolate Factory", 2], ["The Lego Movie", 2], ["Up", 2], ["Inside Out", 2], ["Coco", 2],
+    // ── tough and classics ──
+    ["The Godfather", 3], ["Casablanca", 3], ["Psycho", 3], ["Gone with the Wind", 3], ["The Sound of Music", 3],
+    ["Singin' in the Rain", 3], ["The Wizard of Oz", 3], ["Ben-Hur", 3], ["Jurassic World", 2], ["Pulp Fiction", 3],
+    ["Fight Club", 3], ["The Shawshank Redemption", 3], ["Schindler's List", 3], ["Taxi Driver", 3], ["Apocalypse Now", 3],
+    ["Raging Bull", 3], ["The Silence of the Lambs", 3], ["Modern Times", 3], ["The Great Dictator", 3],
+    ["Lawrence of Arabia", 3], ["Some Like It Hot", 3], ["Dr. Strangelove", 3], ["A Clockwork Orange", 3], ["Alien", 3],
+    ["The Exorcist", 3], ["Rear Window", 3], ["Edward Scissorhands", 3], ["The Usual Suspects", 3], ["Memento", 3],
+    ["Gravity", 3], ["The Revenant", 3], ["La La Land", 3], ["Citizen Kane", 3], ["Everything Everywhere All at Once", 3]
   ],
 
   KIDS: [

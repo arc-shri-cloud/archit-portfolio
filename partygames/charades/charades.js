@@ -1,16 +1,16 @@
 /* Dumb Charades — one phone passed from actor to actor.
    Screens: setup → hand over → peek (press and hold) → act (timer) → result → … → winner. */
 {
-  const T = window.CHARADES_TITLES || { ADULT_FILMS: [], ADULT_SONGS: [], KIDS: [] };
+  const T = window.CHARADES_TITLES || { ADULT_FILMS: [], HOLLYWOOD_FILMS: [], KIDS: [] };
   const app = document.getElementById('app');
   const TEAM_COLORS = ['#e45a5a', '#3d8fe0', '#e9a630', '#3fb77a'];
   const DEFAULT_TEAMS = ['Masala', 'Tadka', 'Chutney', 'Achaar'];
   const BASE = 20;                // points when guessed in the first half of the turn, half after
   const KIND = {
-    film: 'Film', song: 'Song',
+    film: 'Bollywood film', hfilm: 'Hollywood film',
     animal: 'Animal', bird: 'Bird', action: 'Action', job: 'Job', sport: 'Sport or game', kidfilm: 'Film or cartoon'
   };
-  const KIND_EMOJI = { film: '🎬', song: '🎵', animal: '🐘', bird: '🦚', action: '🙌', job: '👩‍🚒', sport: '🏏', kidfilm: '🍿' };
+  const KIND_EMOJI = { film: '🎬', hfilm: '🎥', animal: '🐘', bird: '🦚', action: '🙌', job: '👩‍🚒', sport: '🏏', kidfilm: '🍿' };
 
   /* ── helpers ── */
   const store = {
@@ -23,17 +23,17 @@
   const words = t => t.replace(/\(.*?\)/g, '').trim().split(/\s+/).filter(Boolean).length;
 
   /* ── title piles ── */
-  // Adults: films and songs. The emoji quiz's answers join as medium titles.
+  // Adults: Bollywood and Hollywood films only, no songs. The emoji quiz's film answers join as medium Bollywood titles.
   const adult = [];
   const seen = new Set();
-  const addAdult = (t, kind, level, film) => {
+  const addAdult = (t, kind, level) => {
     const id = kind + ':' + key(t);
     if (seen.has(id)) return; seen.add(id);
-    adult.push({ id, t, kind, level, film });
+    adult.push({ id, t, kind, level });
   };
   T.ADULT_FILMS.forEach(([t, l]) => addAdult(t, 'film', l));
-  T.ADULT_SONGS.forEach(([t, f, l]) => addAdult(t, 'song', l, f));
-  (window.EMOJI_QUIZ || []).forEach(q => addAdult(q.answer, q.cat === 'song' ? 'song' : 'film', 2, q.cat === 'song' ? q.film : null));
+  (T.HOLLYWOOD_FILMS || []).forEach(([t, l]) => addAdult(t, 'hfilm', l));
+  (window.EMOJI_QUIZ || []).filter(q => q.cat === 'movie').forEach(q => addAdult(q.answer, 'film', 2));
   const kids = [];
   const seenK = new Set();
   T.KIDS.forEach(([t, k]) => {
@@ -141,7 +141,7 @@
   const saved = store.get('dc-setup', {});
   const S = {
     who: ['adults', 'kids', 'family'].includes(saved.who) ? saved.who : 'family',
-    cat: ['both', 'film', 'song'].includes(saved.cat) ? saved.cat : 'both',
+    cat: ['both', 'film', 'hfilm'].includes(saved.cat) ? saved.cat : 'film',
     level: ['easy', 'all', 'tough'].includes(saved.level) ? saved.level : 'all',
     secs: [60, 90, 120].includes(saved.secs) ? saved.secs : 60,
     rounds: [3, 5, 8].includes(saved.rounds) ? saved.rounds : 3,
@@ -161,14 +161,14 @@
         <div>
           <span class="field-label">Who's playing?</span>
           <div class="modes">
-            <button type="button" class="mode" data-who="family" aria-pressed="${S.who === 'family'}"><span class="ic">🎉</span><span class="txt"><b>Family</b><span>Each turn, pick a kids' title or a Bollywood one.</span></span></button>
-            <button type="button" class="mode" data-who="adults" aria-pressed="${S.who === 'adults'}"><span class="ic">🎬</span><span class="txt"><b>Adults</b><span>Bollywood films and songs.</span></span></button>
+            <button type="button" class="mode" data-who="family" aria-pressed="${S.who === 'family'}"><span class="ic">🎉</span><span class="txt"><b>Family</b><span>Each turn, pick a kids' title or a film.</span></span></button>
+            <button type="button" class="mode" data-who="adults" aria-pressed="${S.who === 'adults'}"><span class="ic">🎬</span><span class="txt"><b>Adults</b><span>Film names: Bollywood, Hollywood or both.</span></span></button>
             <button type="button" class="mode" data-who="kids" aria-pressed="${S.who === 'kids'}"><span class="ic">🧒</span><span class="txt"><b>Kids</b><span>Animals, birds, actions, jobs, sports and cartoons.</span></span></button>
           </div>
         </div>
         <div id="adultBox" ${S.who === 'kids' ? 'hidden' : ''}>
-          <span class="field-label">Bollywood titles</span>
-          ${chips('cat', [['both', 'Films and songs'], ['film', 'Films'], ['song', 'Songs']], S.cat)}
+          <span class="field-label">Films</span>
+          ${chips('cat', [['film', 'Bollywood'], ['hfilm', 'Hollywood'], ['both', 'Both']], S.cat)}
           <div style="height:10px"></div>
           ${chips('level', [['easy', 'Easy'], ['all', 'Mixed'], ['tough', 'Tough and classics']], S.level)}
           <p class="field-note" id="poolNote"></p>
@@ -199,7 +199,7 @@
   }
   function poolNote() {
     const n = document.getElementById('poolNote');
-    if (n) n.textContent = `${pool('adults').length} titles to act out.`;
+    if (n) n.textContent = `${pool('adults').length} films to act out.`;
   }
   function renderTeams() {
     const box = document.getElementById('teams');
@@ -222,7 +222,6 @@
         <p class="lead muted">No talking, no mouthing the words and no spelling out letters. Everything else is fair.</p>
         <ul class="signs">
           <li><span class="em">🎥</span><span><b>It's a film</b>Crank an old film camera beside your head.</span></li>
-          <li><span class="em">🎤</span><span><b>It's a song</b>Open your hand out from your mouth, as if singing.</span></li>
           <li><span class="em">🖐️</span><span><b>Number of words</b>Hold up that many fingers.</span></li>
           <li><span class="em">☝️</span><span><b>Which word you're acting</b>Hold up fingers again: one for the first word, two for the second.</span></li>
           <li><span class="em">💪</span><span><b>Number of syllables</b>Lay that many fingers on your forearm.</span></li>
@@ -269,14 +268,14 @@
         <p class="muted">Hand the phone to your actor. Everyone else, look away from the screen.</p>
       </div>
       <div class="controls">
-        ${family ? `<button class="btn primary" data-pile="kids">🧒 Kids' title</button><button class="btn primary" data-pile="adults">🎬 Bollywood title</button>`
+        ${family ? `<button class="btn primary" data-pile="kids">🧒 Kids' title</button><button class="btn primary" data-pile="adults">🎬 Film title</button>`
                  : `<button class="btn primary" id="actorBtn">I'm the actor</button>`}
       </div>
       ${scoreStrip()}
-      <p class="keys">${family ? '<kbd>K</kbd> kids\' title · <kbd>B</kbd> Bollywood title' : '<kbd>Enter</kbd> I\'m the actor'}</p>`,
+      <p class="keys">${family ? '<kbd>K</kbd> kids\' title · <kbd>F</kbd> film title' : '<kbd>Enter</kbd> I\'m the actor'}</p>`,
       e => {
         if (family && (e.key === 'k' || e.key === 'K')) { G.turn.which = 'kids'; pickAndPeek(); return true; }
-        if (family && (e.key === 'b' || e.key === 'B')) { G.turn.which = 'adults'; pickAndPeek(); return true; }
+        if (family && (e.key === 'f' || e.key === 'F')) { G.turn.which = 'adults'; pickAndPeek(); return true; }
         if (!family && (e.key === 'Enter' || e.key === ' ')) { pickAndPeek(); return true; }
       });
     if (family) app.querySelectorAll('[data-pile]').forEach(b => b.onclick = () => { G.turn.which = b.dataset.pile; pickAndPeek(); });
@@ -293,7 +292,7 @@
     <div class="tcard">
       <span class="kind">${KIND_EMOJI[x.kind] || ''} ${KIND[x.kind]}</span>
       <span class="ttl">${esc(x.t)}</span>
-      <span class="meta">${x.kind === 'song' && x.film ? `from ${esc(x.film)} · ` : ''}${words(x.t)} word${words(x.t) > 1 ? 's' : ''}</span>
+      <span class="meta">${words(x.t)} word${words(x.t) > 1 ? 's' : ''}</span>
     </div>`;
   function holdArea(label, small) {
     return `<button type="button" class="hold ${small ? 'small' : ''}" id="hold" aria-label="${esc(label)}">
