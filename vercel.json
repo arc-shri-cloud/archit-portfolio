@@ -7,6 +7,10 @@
     { "source": "/partygame/", "destination": "/partygames/", "permanent": false },
     { "source": "/partygame/:path*", "destination": "/partygames/:path*", "permanent": false },
     { "source": "/partygames/emoji-quiz/", "destination": "/partygames/emojiquiz/", "permanent": false },
-    { "source": "/partygames/emoji-quiz/:path*", "destination": "/partygames/emojiquiz/:path*", "permanent": false }
+    { "source": "/partygames/emoji-quiz/:path*", "destination": "/partygames/emojiquiz/:path*", "permanent": false },
+    { "source": "/partygames/dumbcharades/", "destination": "/partygames/charades/", "permanent": false },
+    { "source": "/partygames/dumbcharades/:path*", "destination": "/partygames/charades/:path*", "permanent": false },
+    { "source": "/partygames/dumb-charades/", "destination": "/partygames/charades/", "permanent": false },
+    { "source": "/partygames/dumb-charades/:path*", "destination": "/partygames/charades/:path*", "permanent": false }
   ]
 }
