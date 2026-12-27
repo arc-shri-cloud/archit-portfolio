@@ -1,12 +1,12 @@
 # Party Games
 
-Browser party games at `/party-games/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+Browser party games at `/partygames/` (the Bollywood Emoji Quiz is at `/partygames/emojiquiz/`). Plain HTML, CSS and JavaScript like the rest of the site: no build step.
 
 ```
-party-games/
+partygames/
   index.html                  the games menu, plus "Join a game room"
   party.css                   shared look (charcoal and gold, light/dark)
-  bollywood-emoji-quiz/
+  emojiquiz/
     index.html                the quiz page (setup, play, scores)
     questions.js              the question bank: one line per question
     quiz.js                   setup, host mode and solo mode
@@ -17,14 +17,14 @@ api/party-config.js           hands the game room its Firebase web settings
 
 ## Adding questions
 
-Open `bollywood-emoji-quiz/questions.js`, copy a line and change it. The comment at the top explains each field.
+Open `emojiquiz/questions.js`, copy a line and change it. The comment at the top explains each field.
 Use `+`, `=`, `×`, `&` and `,` between emoji groups (with spaces around them), and `{से}` for Hindi or English letters.
 
 ## Game modes
 
 - **Host a group**: one screen (TV or laptop). Teams shout answers; the host taps Hint, Reveal, then the team that got it. 10 points, or 5 after a hint.
 - **Solo**: one phone, pick from four titles. Best score is kept on that phone.
-- **Game room**: the big screen shows a 4-letter code and a QR code. Players open `architshrivastava.in/party-games`, tap Join and answer on their phones.
+- **Game room**: the big screen shows a 4-letter code and a QR code. Players open `architshrivastava.in/partygames`, tap Join and answer on their phones.
   Right answer: 10 points (5 if the hint was showing), plus 5, 3 and 1 for the first three right answers.
 
 Keyboard on the big screen: `H` hint, `Space` reveal / next, `1`–`4` give points to a team, `0` nobody, `F` full screen.
@@ -83,5 +83,5 @@ Rooms can only be changed for 6 hours after they're made. Old rooms stay in the 
 
 ## Testing the game room without Firebase
 
-Add `?backend=local` to the quiz address, e.g. `/party-games/bollywood-emoji-quiz/?backend=local`.
+Add `?backend=local` to the quiz address, e.g. `/partygames/emojiquiz/?backend=local`.
 Rooms then work between tabs of the same browser only: start a room in one tab and join from another tab with `?join=CODE&backend=local`.

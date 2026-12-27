@@ -1,7 +1,7 @@
 /* Bollywood Emoji Quiz — game room.
    The big screen (host) shows a 4-letter code; players join on their phones and tap one of four titles.
    Live sync uses Firebase Realtime Database. Its web settings come from /api/party-config,
-   which reads them from the site's Vercel environment variables (see party-games/README.md).
+   which reads them from the site's Vercel environment variables (see partygames/README.md).
    For testing without Firebase, add ?backend=local to the address: rooms then work only
    between tabs of the same browser. */
 window.EQRoom = (() => {
@@ -72,7 +72,7 @@ window.EQRoom = (() => {
         <p class="muted">${err && err.message === 'not-configured'
           ? 'This site still needs its live database connected. Host mode and Solo work now.'
           : "Couldn't reach the game room service. Check the internet connection and try again."}</p>
-        <a class="btn primary" href="./">Back to the quiz</a>
+        <a class="btn primary" href="/partygames/emojiquiz/">Back to the quiz</a>
       </div></div>`);
   }
 
@@ -107,7 +107,7 @@ window.EQRoom = (() => {
       <div class="lobby">
         <div class="joinbox">
           <p class="muted">On your phone, open</p>
-          <p class="joinurl">${E_.esc(location.host.replace(/^www\./, '') + '/party-games')}</p>
+          <p class="joinurl">${E_.esc(location.host.replace(/^www\./, '') + '/partygames')}</p>
           <p class="muted">tap Join and type the code</p>
           <div class="code" aria-label="Room code">${H.code}</div>
           <div id="qr" hidden></div>
@@ -246,7 +246,7 @@ window.EQRoom = (() => {
       <h2 class="screen-title">${E_.winnerLine(rows())}</h2>
       ${E_.boardHTML(rows())}
       ${E_.missedHTML(H.missed)}
-      <div class="controls"><a class="btn primary" href="./">New game</a></div>`);
+      <div class="controls"><a class="btn primary" href="/partygames/emojiquiz/">New game</a></div>`);
   }
 
   /* ════════ Player phone ════════ */
@@ -263,7 +263,7 @@ window.EQRoom = (() => {
           <p class="notice" id="jErr" hidden></p>
           <button class="btn primary block" type="submit" style="min-height:56px;font-size:18px">Join</button>
         </form>
-        <p class="small">Want to host instead? <a href="./" style="color:var(--gold2);font-weight:600">Start a game</a></p>
+        <p class="small">Want to host instead? <a href="/partygames/emojiquiz/" style="color:var(--gold2);font-weight:600">Start a game</a></p>
       </div>`);
     const c = document.getElementById('jCode'), n = document.getElementById('jName'), err = document.getElementById('jErr');
     c.addEventListener('input', () => { c.value = c.value.toUpperCase().replace(/[^A-Z]/g, ''); });
@@ -305,7 +305,7 @@ window.EQRoom = (() => {
 
   function paintPlayer() {
     const E_ = E(), s = P.state, st = standing();
-    if (!s) return E_.show(`<div class="phone-wrap"><div class="big-msg"><div class="em">🚪</div><h2>This game room has closed</h2><a class="btn primary" href="./">Back to the quiz</a></div></div>`);
+    if (!s) return E_.show(`<div class="phone-wrap"><div class="big-msg"><div class="em">🚪</div><h2>This game room has closed</h2><a class="btn primary" href="/partygames/emojiquiz/">Back to the quiz</a></div></div>`);
     if (s.phase === 'lobby') return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">🍿</div><h2>You're in, ${E_.esc(P.name)}!</h2><p class="muted">Watch the big screen. The game starts soon.</p></div></div>`);
     if (s.phase === 'question') {
       const q = E_.byId(s.qid);
@@ -335,7 +335,7 @@ window.EQRoom = (() => {
         </div>`);
     }
     if (s.phase === 'board') return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">📊</div><h2>You're ${ordinal(st.rank || st.of)} with ${st.score}</h2><p class="muted">Scores are on the big screen. More questions coming up.</p></div></div>`);
-    if (s.phase === 'end') { off(); return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">${st.rank === 1 ? '🏆' : '🎬'}</div><h2>${st.rank === 1 ? 'You won!' : `You finished ${ordinal(st.rank)}`}</h2><p class="muted">${st.score} points. Thanks for playing!</p><a class="btn primary" href="./">Play another game</a></div></div>`); }
+    if (s.phase === 'end') { off(); return E_.show(`<div class="phone-wrap">${youBar(st)}<div class="big-msg"><div class="em">${st.rank === 1 ? '🏆' : '🎬'}</div><h2>${st.rank === 1 ? 'You won!' : `You finished ${ordinal(st.rank)}`}</h2><p class="muted">${st.score} points. Thanks for playing!</p><a class="btn primary" href="/partygames/emojiquiz/">Play another game</a></div></div>`); }
   }
   // Answer taps (delegated, so repaints keep working)
   document.addEventListener('click', async e => {

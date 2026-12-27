@@ -1,6 +1,6 @@
 // Gives the Bollywood Emoji Quiz game room the Firebase web settings it needs.
 // The values are set in Vercel → archit-portfolio → Settings → Environment Variables
-// (see party-games/README.md). Firebase web settings are designed to be public; access is
+// (see partygames/README.md). Firebase web settings are designed to be public; access is
 // controlled by the database rules in the README.
 module.exports = (req, res) => {
   const cfg = {

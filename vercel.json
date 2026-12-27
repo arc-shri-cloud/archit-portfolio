@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    { "source": "/party-games/bollywood-emoji-quiz/", "destination": "/partygames/emojiquiz/", "permanent": false },
+    { "source": "/party-games/bollywood-emoji-quiz/:path*", "destination": "/partygames/emojiquiz/:path*", "permanent": false },
+    { "source": "/party-games/", "destination": "/partygames/", "permanent": false },
+    { "source": "/party-games/:path*", "destination": "/partygames/:path*", "permanent": false },
+    { "source": "/partygame/", "destination": "/partygames/", "permanent": false },
+    { "source": "/partygame/:path*", "destination": "/partygames/:path*", "permanent": false },
+    { "source": "/partygames/emoji-quiz/", "destination": "/partygames/emojiquiz/", "permanent": false },
+    { "source": "/partygames/emoji-quiz/:path*", "destination": "/partygames/emojiquiz/:path*", "permanent": false }
+  ]
+}

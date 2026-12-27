@@ -6,17 +6,17 @@
   <title>Party Games — Archit Shrivastava</title>
   <meta name="description" content="Free party games to play in the browser: start with the Bollywood Emoji Quiz. Guess Hindi films and songs from emoji puzzles, on one big screen or with everyone on their phones."/>
   <meta name="author" content="Archit Shrivastava"/>
-  <link rel="canonical" href="https://www.architshrivastava.in/party-games/"/>
+  <link rel="canonical" href="https://www.architshrivastava.in/partygames/"/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Party Games | Archit Shrivastava"/>
   <meta property="og:description" content="Guess Bollywood films and songs from emoji puzzles. Play on one big screen, solo, or with everyone on their phones."/>
-  <meta property="og:url" content="https://www.architshrivastava.in/party-games/"/>
+  <meta property="og:url" content="https://www.architshrivastava.in/partygames/"/>
   <meta property="og:image" content="https://www.architshrivastava.in/og-image.jpg"/>
   <meta name="theme-color" content="#0d0f14"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="party.css"/>
+  <link rel="stylesheet" href="/partygames/party.css"/>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DJN0WHZ75W"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DJN0WHZ75W');</script>
   <script>if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');</script>
@@ -57,7 +57,7 @@
     </section>
 
     <section class="games" aria-label="Games">
-      <a class="game-card" href="bollywood-emoji-quiz/">
+      <a class="game-card" href="/partygames/emojiquiz/">
         <div class="art" aria-hidden="true">🎬 + 🎵 = 🤔</div>
         <h3>Bollywood Emoji Quiz</h3>
         <p class="muted">Guess the Hindi film or song from an emoji puzzle, like 2️⃣ + 🧀 = 👌👌.</p>
@@ -91,7 +91,7 @@
     code.addEventListener('input', () => { code.value = code.value.toUpperCase().replace(/[^A-Z]/g, ''); });
     document.getElementById('joinForm').addEventListener('submit', e => {
       e.preventDefault();
-      if (code.value.length === 4) location.href = 'bollywood-emoji-quiz/?join=' + code.value;
+      if (code.value.length === 4) location.href = '/partygames/emojiquiz/?join=' + code.value;
       else code.focus();
     });
   }
