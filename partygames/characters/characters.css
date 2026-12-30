@@ -26,6 +26,7 @@
 .tc-how { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .tc-how li { padding: 10px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink2); text-align: center; color: var(--text2); font-size: 14px; }
 .tc-how b { display: block; font-size: 18px; color: var(--text); }
+.tc-how span { display: block; margin-top: 2px; font-weight: 600; color: var(--gold2); }
 @media (max-width: 520px) { .tc-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Solo: type a guess */

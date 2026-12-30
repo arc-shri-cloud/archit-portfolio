@@ -187,10 +187,10 @@
         <div>
           <span class="field-label">How a round goes</span>
           <ol class="tc-how">
-            <li><b>0:01</b> first name · worth 20</li>
-            <li><b>0:05</b> second name · worth 10</li>
-            <li><b>0:10</b> third name · worth 5</li>
-            <li><b>0:20</b> time's up</li>
+            <li><b>0:01</b>First name<span>20 points</span></li>
+            <li><b>0:05</b>Second name<span>10 points</span></li>
+            <li><b>0:10</b>Third name<span>5 points</span></li>
+            <li><b>0:20</b>Time's up<span>0 points</span></li>
           </ol>
         </div>
         <div><span class="field-label">Sound</span>${chips('sound', [['true', 'Beeps on'], ['false', 'Silent']], S.sound)}</div>
