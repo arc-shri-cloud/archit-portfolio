@@ -25,6 +25,12 @@
     { "source": "/partygames/plot-in-one-line/", "destination": "/partygames/plot/", "permanent": false },
     { "source": "/partygames/plot-in-one-line/:path*", "destination": "/partygames/plot/:path*", "permanent": false },
     { "source": "/partygames/plotinoneline/", "destination": "/partygames/plot/", "permanent": false },
-    { "source": "/partygames/plotinoneline/:path*", "destination": "/partygames/plot/:path*", "permanent": false }
+    { "source": "/partygames/plotinoneline/:path*", "destination": "/partygames/plot/:path*", "permanent": false },
+    { "source": "/partygames/3-characters-only/", "destination": "/partygames/characters/", "permanent": false },
+    { "source": "/partygames/3-characters-only/:path*", "destination": "/partygames/characters/:path*", "permanent": false },
+    { "source": "/partygames/3characters/", "destination": "/partygames/characters/", "permanent": false },
+    { "source": "/partygames/3characters/:path*", "destination": "/partygames/characters/:path*", "permanent": false },
+    { "source": "/partygames/threecharacters/", "destination": "/partygames/characters/", "permanent": false },
+    { "source": "/partygames/threecharacters/:path*", "destination": "/partygames/characters/:path*", "permanent": false }
   ]
 }

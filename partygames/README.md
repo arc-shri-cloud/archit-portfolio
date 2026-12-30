@@ -1,6 +1,6 @@
 # Party Games
 
-Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` Guess the Dialogue at `/partygames/dialogue/` and Plot in One Line at `/partygames/plot/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` Guess the Dialogue at `/partygames/dialogue/` Plot in One Line at `/partygames/plot/` and 3 Characters Only at `/partygames/characters/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
 
 ```
 partygames/
@@ -31,6 +31,11 @@ partygames/
     plots.js                  the film list: one line per film, with its plot in one silly sentence
     plot.js                   setup, host mode, solo mode, timer and scores
     plot.css
+  characters/
+    index.html                3 Characters Only (uses emojiquiz/quiz.css)
+    films.js                  the film list: one line per film, with three of its characters
+    characters.js             setup, timed name reveals, host mode, solo mode and scores
+    characters.css
 api/party-config.js           hands the game room its Firebase web settings
 ```
 
@@ -75,6 +80,16 @@ A whole film squeezed into one silly sentence ("Rich girl on a ship falls for a 
 - **Adding films:** one line in `plot/plots.js`: `['the film', 'the plot in one line', ['other names']]`. Leave the film's name and its characters' names out of the plot.
 
 Keyboard on the big screen: `L` first letters, `O` options, `Space` reveal, `1`–`6` give points, `0` nobody, `F` full screen.
+
+## 3 Characters Only
+
+Three characters from one Bollywood film appear one at a time: the first at second 1, the second at second 5, the third at second 10. Then there are 10 more seconds to name the film, so each round is 20 seconds.
+
+- **Points:** 20 with one name showing, 10 with two, 5 with all three. In host mode the host presses Space when someone shouts the film, which freezes the points, then taps who got it (up to 6 teams or players).
+- **Solo:** type the film (spelling is forgiving, and short names like DDLJ or K3G count) or press "I know it" and say whether you had it. 10, 20, 30 or All films.
+- **Adding films:** one line in `characters/films.js`: `['the film', ['first name', 'second name', 'third name'], ['other names']]`. Put the least obvious character first and the giveaway last, and leave out a character whose name is the title.
+
+Keyboard on the big screen: `Space` show the film, `1`–`6` give points, `0` nobody, `F` full screen.
 
 ## No repeats
 
