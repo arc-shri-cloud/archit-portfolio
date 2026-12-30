@@ -172,7 +172,7 @@
       if (!t) return;
       if (!this.id) { t.hidden = true; if (b) b.hidden = true; return; }
       const left = this.left(), low = left <= 5;
-      t.hidden = false; t.textContent = `0:${String(left).padStart(2, '0')}`; t.classList.toggle('low', low);
+      t.hidden = false; t.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; t.classList.toggle('low', low);
       if (b) { b.hidden = false; b.classList.toggle('low', low); b.firstElementChild.style.width = Math.max(0, (this.end - Date.now()) / (this.total * 1000) * 100) + '%'; }
     }
   };
