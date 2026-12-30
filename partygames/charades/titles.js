@@ -49,7 +49,16 @@ window.CHARADES_TITLES = {
     ["Bawarchi", 3], ["Khoobsurat", 3], ["Ijaazat", 3], ["Masoom", 3], ["Chashme Buddoor", 3],
     ["Angoor", 3], ["Do Bigha Zamin", 3], ["Madhumati", 3], ["Jewel Thief", 3], ["Waqt", 3],
     ["Upkar", 3], ["Roti Kapda Aur Makaan", 3], ["Kranti", 3], ["Coolie", 3], ["Agneepath", 3],
-    ["Shahenshah", 3], ["Sadma", 3], ["Kaala Patthar", 3], ["Mr. and Mrs. 55", 3]
+    ["Shahenshah", 3], ["Sadma", 3], ["Kaala Patthar", 3], ["Mr. and Mrs. 55", 3],
+    // ── added 30 Dec 2026 ──
+    ["Kick", 1], ["Ready", 1], ["Bodyguard", 1], ["Wanted", 1], ["Dhamaal", 1],
+    ["Phir Hera Pheri", 1], ["War", 1], ["Fighter", 1], ["Raees", 1], ["Fan", 1],
+    ["Hindi Medium", 1], ["Jolly LLB", 1], ["OMG Oh My God", 1], ["Special 26", 1], ["Fukrey", 1],
+    ["Student of the Year", 1], ["Aashiqui 2", 1], ["Dunki", 1], ["Laapataa Ladies", 1], ["Judwaa", 1],
+    ["Hum Tum", 2], ["Salaam Namaste", 2], ["Bunty Aur Babli", 2], ["Rock On", 2], ["Delhi Belly", 2],
+    ["Kai Po Che", 2], ["English Vinglish", 2], ["Vicky Donor", 2], ["Bareilly Ki Barfi", 2], ["Pardes", 2],
+    ["Jo Jeeta Wohi Sikandar", 2], ["Raja Hindustani", 2], ["Sarfarosh", 2], ["Chandni", 3], ["Lamhe", 3],
+    ["Tumbbad", 3], ["A Wednesday", 3], ["Udaan", 3], ["Talvar", 3], ["Dum Laga Ke Haisha", 3]
   ],
 
   HOLLYWOOD_FILMS: [
@@ -78,7 +87,11 @@ window.CHARADES_TITLES = {
     ["Raging Bull", 3], ["The Silence of the Lambs", 3], ["Modern Times", 3], ["The Great Dictator", 3],
     ["Lawrence of Arabia", 3], ["Some Like It Hot", 3], ["Dr. Strangelove", 3], ["A Clockwork Orange", 3], ["Alien", 3],
     ["The Exorcist", 3], ["Rear Window", 3], ["Edward Scissorhands", 3], ["The Usual Suspects", 3], ["Memento", 3],
-    ["Gravity", 3], ["The Revenant", 3], ["La La Land", 3], ["Citizen Kane", 3], ["Everything Everywhere All at Once", 3]
+    ["Gravity", 3], ["The Revenant", 3], ["La La Land", 3], ["Citizen Kane", 3], ["Everything Everywhere All at Once", 3],
+    // ── added 30 Dec 2026 ──
+    ["Despicable Me", 1], ["Tangled", 1], ["Zootopia", 1], ["The Incredibles", 1], ["Thor", 1],
+    ["Captain America", 1], ["Wonder Woman", 1], ["Deadpool", 2], ["Guardians of the Galaxy", 2], ["John Wick", 2],
+    ["Die Hard", 2], ["Mad Max", 2], ["Rambo", 2], ["Braveheart", 3], ["Kill Bill", 3]
   ],
 
   KIDS: [

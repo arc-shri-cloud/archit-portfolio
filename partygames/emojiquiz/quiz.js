@@ -23,18 +23,27 @@
   const catLabel = q => q.cat === 'song' ? 'Song' : 'Film';
   const metaText = q => q.cat === 'song' ? `Song · ${q.film} (${q.year})` : `Film · ${q.year}`;
 
-  // Pick n questions, preferring ones this device hasn't played yet.
+  // Shuffled deck: nothing comes back until everything in this pool has been played on this device.
+  // When the pool runs out, a new round of the deck starts; the newer half of the last round stays
+  // marked as played so it comes at the end of the new round, never straight after itself.
+  function deckOrder(pool, key, want) {
+    const played = store.get(key, []);
+    const seen = new Set(played), inPool = new Set(pool.map(x => x.id));
+    let order = shuffle(pool.filter(x => !seen.has(x.id)));
+    if (order.length < want) {
+      const pos = new Map(played.map((id, i) => [id, i]));
+      const old = pool.filter(x => seen.has(x.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id));
+      const cut = Math.ceil(old.length / 2), older = shuffle(old.slice(0, cut)), newer = shuffle(old.slice(cut));
+      order = order.concat(older, newer);
+      const taking = new Set(order.slice(0, want).map(x => x.id));
+      store.set(key, played.filter(id => !inPool.has(id)).concat(newer.filter(x => !taking.has(x.id)).map(x => x.id)));
+    }
+    return order.slice(0, want);
+  }
+  // Pick n questions for this game from the deck.
   function pickQuestions(cat, n) {
     const pool = QUESTIONS.filter(q => cat === 'mixed' || q.cat === cat);
-    const played = new Set(store.get('eq-played', []));
-    const want = n === 'all' ? pool.length : Math.min(n, pool.length);
-    let fresh = shuffle(pool.filter(q => !played.has(q.id)));
-    if (fresh.length < want) {
-      // Not enough unplayed left: start the cycle again for this category.
-      store.set('eq-played', [...played].filter(id => !pool.some(q => q.id === id)));
-      fresh = fresh.concat(shuffle(pool.filter(q => played.has(q.id))));
-    }
-    return fresh.slice(0, want);
+    return deckOrder(pool, 'eq-played', n === 'all' ? pool.length : Math.min(n, pool.length));
   }
   function markPlayed(id) {
     const p = store.get('eq-played', []);

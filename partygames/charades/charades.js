@@ -48,17 +48,25 @@
       (S.cat === 'both' || x.kind === S.cat) &&
       (S.level === 'all' || (S.level === 'easy' ? x.level === 1 : x.level >= 2)));
   }
-  // Next title from a pile, preferring ones this phone hasn't shown yet.
+  // Next title from a pile, dealt like a shuffled deck: nothing comes back until the whole pile
+  // has been shown on this phone. When it runs out a new round starts, with the newer half of the
+  // last round still marked as shown so those titles come at the end of the new round.
   function nextTitle(which) {
     const p = pool(which);
     if (!p.length) return null;
     const used = new Set(G.used);
-    const played = new Set(store.get('dc-played', []));
-    let fresh = p.filter(x => !played.has(x.id) && !used.has(x.id));
+    let played = store.get('dc-played', []);
+    let seen = new Set(played);
+    let fresh = p.filter(x => !seen.has(x.id) && !used.has(x.id));
     if (!fresh.length) {
-      // Everything here has been shown on this phone: start that pile again.
-      store.set('dc-played', [...played].filter(id => !p.some(x => x.id === id)));
-      fresh = p.filter(x => !used.has(x.id));
+      const inPool = new Set(p.map(x => x.id)), pos = new Map(played.map((id, i) => [id, i]));
+      const old = p.filter(x => seen.has(x.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id));
+      const newer = old.slice(Math.ceil(old.length / 2)).map(x => x.id);
+      played = played.filter(id => !inPool.has(id)).concat(newer);
+      store.set('dc-played', played);
+      seen = new Set(played);
+      fresh = p.filter(x => !seen.has(x.id) && !used.has(x.id));
+      if (!fresh.length) fresh = p.filter(x => !used.has(x.id));
       if (!fresh.length) fresh = p;
     }
     const pick = shuffle(fresh)[0];
