@@ -1,6 +1,6 @@
 # Party Games
 
-Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` and Movies Without Vowels at `/partygames/novowels/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
 
 ```
 partygames/
@@ -17,6 +17,10 @@ partygames/
     titles.js                 the title list: Bollywood films, Hollywood films and kids' titles
     charades.js               setup, turns, timer and scores
     charades.css
+  novowels/
+    index.html                Movies Without Vowels (uses charades/titles.js and emojiquiz/quiz.css)
+    novowels.js               setup, host mode, solo mode, timer and scores
+    novowels.css
 api/party-config.js           hands the game room its Firebase web settings
 ```
 
@@ -30,6 +34,17 @@ One phone goes to each team's actor in turn. The actor presses and holds to see 
 - Keeps the screen awake during a game where the browser allows it, and beeps in the last 5 seconds (can be set to Silent).
 
 Keyboard: hold `Space` on the title button to peek, `S` start, `G` got it, `P` pass, `Enter` next.
+
+## Movies Without Vowels
+
+Film names with the vowels and spaces taken out: DLCHHTH is Dil Chahta Hai, 3 DTS is 3 Idiots (numbers keep a space). The full name shows once the answer is revealed.
+
+- **Films:** Bollywood, Hollywood or Both; Easy, Mixed or Tough and classics. It uses the same film list as Dumb Charades (`charades/titles.js`) plus the emoji quiz's film answers, so a film added there shows up here too. Titles that squeeze down to one letter (Up, Uri) are left out.
+- **Host a group:** one screen. Everyone shouts; the host taps Reveal, then the team or player who got it first (up to 6).
+- **Solo:** type the film (spelling is forgiving, but typing the clue back doesn't count), tap "I know it" and say whether you had it, or open four options.
+- **Points:** 20, halved by "Show the gaps" (puts the spaces back: DL CHHT H) and halved by "Show options", so 20, 10 or 5. Timer Off, 30 or 60 seconds, with a beep in the last 5 seconds.
+
+Keyboard on the big screen: `G` show the gaps, `O` options, `Space` reveal, `1`–`6` give points, `0` nobody, `F` full screen.
 
 ## Adding questions
 

@@ -11,6 +11,10 @@
     { "source": "/partygames/dumbcharades/", "destination": "/partygames/charades/", "permanent": false },
     { "source": "/partygames/dumbcharades/:path*", "destination": "/partygames/charades/:path*", "permanent": false },
     { "source": "/partygames/dumb-charades/", "destination": "/partygames/charades/", "permanent": false },
-    { "source": "/partygames/dumb-charades/:path*", "destination": "/partygames/charades/:path*", "permanent": false }
+    { "source": "/partygames/dumb-charades/:path*", "destination": "/partygames/charades/:path*", "permanent": false },
+    { "source": "/partygames/movies-without-vowels/", "destination": "/partygames/novowels/", "permanent": false },
+    { "source": "/partygames/movies-without-vowels/:path*", "destination": "/partygames/novowels/:path*", "permanent": false },
+    { "source": "/partygames/withoutvowels/", "destination": "/partygames/novowels/", "permanent": false },
+    { "source": "/partygames/withoutvowels/:path*", "destination": "/partygames/novowels/:path*", "permanent": false }
   ]
 }

@@ -1,0 +1,25 @@
+/* Movies Without Vowels — extra styles on top of emojiquiz/quiz.css (setup, scores, options, timer) */
+.modes.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 520px) { .modes.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* The squeezed title: big block capitals, sized by how many letters it has */
+.nv-clue { flex: 1; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: clamp(18px, 4vw, 48px) clamp(12px, 3vw, 40px); border-radius: 18px; background: var(--ink2); border: 1px solid var(--line); text-align: center; }
+.nv-letters { font-family: var(--font); font-weight: 800; letter-spacing: 0.04em; line-height: 1.1; color: var(--gold2); overflow-wrap: anywhere;
+  font-size: clamp(30px, min(calc(min(88vw, 1080px) / (var(--n) * 0.78)), 22vh), 190px); }
+.nv-clue.small { flex: none; min-height: 140px; padding: 20px 14px; }
+.nv-clue.small .nv-letters { font-size: clamp(26px, min(calc(min(84vw, 1000px) / (var(--n) * 0.8)), 14vh), 110px); }
+
+.nv-sample { margin: 16px auto 0; display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; font-weight: 600; color: var(--text2); }
+.nv-sq { font-weight: 800; letter-spacing: 0.04em; color: var(--gold2); overflow-wrap: anywhere; }
+.nv-sample .nv-sq { font-size: 22px; padding: 4px 12px; border-radius: 8px; background: var(--ink2); border: 1px solid var(--line); }
+.nv-arrow { color: var(--text3); }
+.missed li .nv-sq { font-size: 17px; }
+
+/* Solo: type a guess */
+.nv-guess { display: flex; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; }
+.nv-guess input { flex: 1; min-height: 54px; font-size: 18px; }
+.nv-guess .btn { min-height: 54px; min-width: 110px; font-size: 17px; }
+.nv-try { text-align: center; min-height: 1.5em; color: var(--bad); font-weight: 600; }
+.nv-try.shake { animation: nv-shake 0.35s; }
+@keyframes nv-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .nv-try.shake { animation: none; } }
