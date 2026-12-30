@@ -1,6 +1,6 @@
 # Party Games
 
-Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` Guess the Dialogue at `/partygames/dialogue/` Plot in One Line at `/partygames/plot/` and 3 Characters Only at `/partygames/characters/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` Guess the Dialogue at `/partygames/dialogue/` Plot in One Line at `/partygames/plot/`, 3 Characters Only at `/partygames/characters/` and What Am I? (riddles for kids) at `/partygames/whatami/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
 
 ```
 partygames/
@@ -36,6 +36,11 @@ partygames/
     films.js                  the film list: one line per film, with three of its characters
     characters.js             setup, timed name reveals, host mode, solo mode and scores
     characters.css
+  whatami/
+    index.html                What Am I? riddles for kids (uses emojiquiz/quiz.css)
+    riddles.js                the riddles: two levels (ages 5 to 8 and 9 to 15), one line per riddle
+    whatami.js                setup, host mode, solo mode, read-aloud, timer and scores
+    whatami.css
 api/party-config.js           hands the game room its Firebase web settings
 ```
 
@@ -90,6 +95,20 @@ Three characters from one Bollywood film appear one at a time: the first at seco
 - **Adding films:** one line in `characters/films.js`: `['the film', ['first name', 'second name', 'third name'], ['other names']]`. Put the least obvious character first and the giveaway last, and leave out a character whose name is the title.
 
 Keyboard on the big screen: `Space` show the film, `1`–`6` give points, `0` nobody, `F` full screen.
+
+## What Am I? (for kids)
+
+A one-line riddle ("I have a trunk, but I never pack a bag") and the kids guess the animal, thing, place or cartoon.
+
+- **Who's playing:** Ages 5 to 8 (easy clues, and they pick from four big emoji pictures with the name under each), Ages 9 to 15 (harder clues, and they type or shout the answer) or a Mix of both for siblings and cousins.
+- **What to guess:** Everything, or just Animals and birds, Food, Things, Places and nature, or Cartoons and heroes. 10, 20, 30 or All.
+- **Host a group:** one screen. The host reads the riddle out (or lets the page read it aloud), the kids shout, and the host taps Show the answer, then who got it first (up to 6 teams or players).
+- **Solo:** ages 5 to 8 tap a picture and keep trying until they find it; ages 9 to 15 type the answer (spelling is forgiving, "an elephant" and Hindi names like haathi count), tap "I know it", or open four options.
+- **Points:** 20, halved by "Another clue" and, for ages 9 to 15, by "Show options". For ages 5 to 8 each wrong picture halves the points instead. Never less than 5 for a right answer. Timer Off, 30 or 60 seconds, with a beep in the last 5 seconds.
+- **Read aloud:** each riddle can be read out by the browser's voice (on by default, switch off in setup), and "Read it out" repeats it.
+- **Adding riddles:** one line in `whatami/riddles.js`: `['answer', 'emoji', 'first clue', 'second clue', ['other names']]`, under its level and kind. Keep answers different across the whole bank, and keep each emoji different within its level and kind so the four pictures never look alike.
+
+Keyboard on the big screen: `R` read out, `C` another clue, `O` options (ages 9 to 15), `Space` answer, `1`–`6` give points, `0` nobody, `F` full screen.
 
 ## No repeats
 

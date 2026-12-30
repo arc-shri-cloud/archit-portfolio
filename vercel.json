@@ -31,6 +31,10 @@
     { "source": "/partygames/3characters/", "destination": "/partygames/characters/", "permanent": false },
     { "source": "/partygames/3characters/:path*", "destination": "/partygames/characters/:path*", "permanent": false },
     { "source": "/partygames/threecharacters/", "destination": "/partygames/characters/", "permanent": false },
-    { "source": "/partygames/threecharacters/:path*", "destination": "/partygames/characters/:path*", "permanent": false }
+    { "source": "/partygames/threecharacters/:path*", "destination": "/partygames/characters/:path*", "permanent": false },
+    { "source": "/partygames/what-am-i/", "destination": "/partygames/whatami/", "permanent": false },
+    { "source": "/partygames/what-am-i/:path*", "destination": "/partygames/whatami/:path*", "permanent": false },
+    { "source": "/partygames/riddles/", "destination": "/partygames/whatami/", "permanent": false },
+    { "source": "/partygames/riddles/:path*", "destination": "/partygames/whatami/:path*", "permanent": false }
   ]
 }

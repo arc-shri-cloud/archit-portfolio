@@ -1,0 +1,46 @@
+/* What Am I? — extra styles on top of emojiquiz/quiz.css (setup, scores, options, timer) */
+.modes.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modes.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 520px) { .modes.two, .modes.three { grid-template-columns: minmax(0, 1fr); } .wa-levels .mode { min-height: 0; } }
+
+/* The riddle: "What am I?" over one big quoted clue */
+.wa-clue { flex: 1; min-height: 190px; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; padding: clamp(18px, 4vw, 44px) clamp(14px, 4vw, 56px); border-radius: 18px; background: var(--ink2); border: 1px solid var(--line); text-align: center; }
+.wa-ask { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); }
+.wa-text { margin: 0; max-width: 30ch; font-family: var(--serif); font-weight: 700; line-height: 1.2; color: var(--gold2); text-wrap: balance; font-size: clamp(26px, min(4.6vw, 7vh), 58px); }
+.wa-text.two { font-size: clamp(20px, min(3.2vw, 5vh), 40px); color: var(--text); }
+.wa-clue.small { flex: none; min-height: 110px; padding: 18px 16px; gap: 8px; }
+.wa-clue.small .wa-text { max-width: 36ch; font-size: clamp(22px, min(3.4vw, 5vh), 36px); }
+.wa-clue.small .wa-text.two { font-size: clamp(18px, min(2.6vw, 4vh), 28px); }
+.wa-lv { background: var(--surface) !important; color: var(--text2) !important; }
+
+/* Ages 5 to 8: four big picture answers */
+.wa-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .wa-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wa-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 140px; padding: 14px 8px; border-radius: 16px; border: 3px solid transparent; background: var(--surface); cursor: pointer; transition: var(--tr); font: inherit; color: var(--text); }
+div.wa-tile { cursor: default; }
+.wa-tile .em { font-family: var(--emoji); font-size: clamp(54px, 9vw, 92px); line-height: 1.1; }
+.wa-tile .nm { font-size: clamp(15px, 1.8vw, 20px); font-weight: 700; text-align: center; line-height: 1.2; }
+button.wa-tile:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+button.wa-tile:active:not(:disabled) { transform: scale(0.97); }
+.wa-tile:disabled { cursor: default; }
+.wa-tile.right { border-color: var(--ok); background: var(--ok-dim); }
+.wa-tile.wrong { border-color: var(--bad); background: var(--bad-dim); opacity: 0.55; }
+.wa-tile.dim { opacity: 0.4; }
+
+/* The answer, with its emoji */
+.wa-answer .wa-big { font-family: var(--emoji); font-size: clamp(56px, 10vw, 104px); line-height: 1.1; }
+
+.wa-sample { margin: 16px auto 0; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+.wa-quote { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--gold2); max-width: 36ch; }
+.wa-arrow { font-weight: 600; color: var(--text2); }
+.wa-em { font-family: var(--emoji); }
+
+/* Ages 9 to 15, solo: type the answer */
+.wa-guess { display: flex; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; }
+.wa-guess input { flex: 1; min-width: 0; min-height: 54px; font-size: 18px; }
+.wa-guess .btn { min-height: 54px; min-width: 110px; font-size: 17px; }
+.wa-try { text-align: center; min-height: 1.5em; color: var(--bad); font-weight: 600; }
+.wa-try.shake { animation: wa-shake 0.35s; }
+@keyframes wa-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .wa-try.shake { animation: none; } button.wa-tile:hover:not(:disabled) { transform: none; } }
+.missed li .q { font-weight: 600; }
