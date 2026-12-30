@@ -1,6 +1,6 @@
 # Party Games
 
-Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` and Movies Without Vowels at `/partygames/novowels/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` and Guess the Dialogue at `/partygames/dialogue/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
 
 ```
 partygames/
@@ -21,6 +21,11 @@ partygames/
     index.html                Movies Without Vowels (uses charades/titles.js and emojiquiz/quiz.css)
     novowels.js               setup, host mode, solo mode, timer and scores
     novowels.css
+  dialogue/
+    index.html                Guess the Dialogue (uses emojiquiz/quiz.css)
+    dialogues.js              the dialogue list: one line per dialogue, with its film
+    dialogue.js               setup, timed word reveals, host mode, solo mode and scores
+    dialogue.css
 api/party-config.js           hands the game room its Firebase web settings
 ```
 
@@ -45,6 +50,14 @@ Film names with the vowels and spaces taken out: DLCHHTH is Dil Chahta Hai, 3 DT
 - **Points:** 20, halved by "Show the gaps" (puts the spaces back: DL CHHT H) and halved by "Show options", so 20, 10 or 5. Timer Off, 30 or 60 seconds, with a beep in the last 5 seconds.
 
 Keyboard on the big screen: `G` show the gaps, `O` options, `Space` reveal, `1`–`6` give points, `0` nobody, `F` full screen.
+
+## Guess the Dialogue
+
+A famous Bollywood dialogue (under 10 words) starts as one blank per word. As the clock runs, the words fill in one at a time in a random order: the first at second 1, the last 2 seconds before time is up, the rest evenly between. So a longer line or a longer timer fills in more slowly.
+
+- **Points:** 20 with no words showing, falling in steps of 5 as words fill in (never below 5). Show the film halves it. In host mode the host presses Space when someone shouts the line, which freezes the points, then taps who got it.
+- **Timer:** 30, 45 or 60 seconds. **Solo:** type the line (spelling is forgiving) or press "I know it" and say whether you had it.
+- **Adding dialogues:** one line in `dialogue/dialogues.js`: `['the line', 'the film']`, under 10 words.
 
 ## Adding questions
 

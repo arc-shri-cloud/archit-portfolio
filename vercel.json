@@ -15,6 +15,12 @@
     { "source": "/partygames/movies-without-vowels/", "destination": "/partygames/novowels/", "permanent": false },
     { "source": "/partygames/movies-without-vowels/:path*", "destination": "/partygames/novowels/:path*", "permanent": false },
     { "source": "/partygames/withoutvowels/", "destination": "/partygames/novowels/", "permanent": false },
-    { "source": "/partygames/withoutvowels/:path*", "destination": "/partygames/novowels/:path*", "permanent": false }
+    { "source": "/partygames/withoutvowels/:path*", "destination": "/partygames/novowels/:path*", "permanent": false },
+    { "source": "/partygames/guessthedialogue/", "destination": "/partygames/dialogue/", "permanent": false },
+    { "source": "/partygames/guessthedialogue/:path*", "destination": "/partygames/dialogue/:path*", "permanent": false },
+    { "source": "/partygames/guess-the-dialogue/", "destination": "/partygames/dialogue/", "permanent": false },
+    { "source": "/partygames/guess-the-dialogue/:path*", "destination": "/partygames/dialogue/:path*", "permanent": false },
+    { "source": "/partygames/dialogues/", "destination": "/partygames/dialogue/", "permanent": false },
+    { "source": "/partygames/dialogues/:path*", "destination": "/partygames/dialogue/:path*", "permanent": false }
   ]
 }
