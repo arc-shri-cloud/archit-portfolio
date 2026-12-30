@@ -7,7 +7,7 @@
 .pl-text { margin: 0; max-width: 34ch; font-family: var(--serif); font-weight: 700; line-height: 1.2; color: var(--gold2); text-wrap: balance;
   font-size: clamp(24px, min(calc(min(88vw, 1080px) * 5.2 / var(--n)), 7.5vh), 64px); }
 .pl-plot.small { flex: none; min-height: 120px; padding: 20px 16px; }
-.pl-plot.small .pl-text { max-width: 40ch; font-size: clamp(19px, min(calc(min(86vw, 1000px) * 3.6 / var(--n)), 5vh), 36px); }
+.pl-plot.small .pl-text { max-width: 40ch; font-size: clamp(21px, min(calc(min(86vw, 1000px) * 3.6 / var(--n)), 5vh), 36px); }
 
 /* The first-letters hint: D _ _   C _ _ _ _ _   H _ _ */
 .pl-shape { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-weight: 800; letter-spacing: 0.06em; color: var(--text); font-size: clamp(20px, 3.4vw, 34px); }
