@@ -18,6 +18,7 @@
   .tc-card { min-height: 74px; flex-direction: row; padding: 12px 14px 12px 40px; }
   .tc-card .n { top: 50%; transform: translateY(-50%); }
   .tc-card .nm { font-size: 28px; }
+  .tc-card:not(.on) .nm { display: none; }
 }
 
 .tc-sample { margin: 16px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
