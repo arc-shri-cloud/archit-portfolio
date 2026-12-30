@@ -1,0 +1,29 @@
+/* Guess the dialogue — extra styles on top of emojiquiz/quiz.css (setup, scores, timer) */
+.modes.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 520px) { .modes.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* The dialogue: one blank per word, filled in as the clock runs */
+.dl-line { flex: 1; min-height: 200px; display: flex; flex-wrap: wrap; align-content: center; align-items: flex-end; justify-content: center; gap: clamp(10px, 1.6vw, 22px) clamp(10px, 1.8vw, 26px); padding: clamp(18px, 4vw, 48px) clamp(12px, 3vw, 40px); border-radius: 18px; background: var(--ink2); border: 1px solid var(--line); text-align: center; }
+.dl-line.small { flex: none; min-height: 120px; padding: 18px 14px; }
+.dl-w { display: inline-flex; align-items: flex-end; justify-content: center; min-width: calc(var(--l) * 0.62em); min-height: 1.25em; padding: 0 2px; border-bottom: 3px solid var(--text3); font-weight: 800; line-height: 1.1; color: var(--gold2);
+  font-size: clamp(24px, min(calc(min(88vw, 1080px) / (var(--n) * 0.62)), 11vh), 76px); }
+.dl-line.small .dl-w { font-size: clamp(20px, min(calc(min(84vw, 1000px) / (var(--n) * 0.66)), 8vh), 48px); }
+.dl-w.on { border-bottom-color: var(--gold); animation: dl-pop 0.35s ease-out; }
+.dl-w .t { visibility: hidden; }
+.dl-w.on .t { visibility: visible; }
+@keyframes dl-pop { from { transform: translateY(6px) scale(0.9); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dl-w.on { animation: none; } }
+.dl-count { text-align: center; color: var(--text3); font-weight: 600; }
+.dl-film { text-align: center; font-weight: 600; color: var(--text2); min-height: 1.5em; }
+.dl-sample { margin: 16px auto 0; display: flex; gap: 8px; align-items: flex-end; justify-content: center; flex-wrap: wrap; }
+.dl-sample .dl-w { font-size: 22px; }
+
+/* Solo: type a guess */
+.dl-guess { display: flex; gap: 10px; width: 100%; max-width: 620px; margin: 0 auto; }
+.dl-guess input { flex: 1; min-height: 54px; font-size: 18px; }
+.dl-guess .btn { min-height: 54px; min-width: 110px; font-size: 17px; }
+.dl-try { text-align: center; min-height: 1.5em; color: var(--bad); font-weight: 600; }
+.dl-try.shake { animation: dl-shake 0.35s; }
+@keyframes dl-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .dl-try.shake { animation: none; } }
+.missed li .q { font-weight: 600; }
