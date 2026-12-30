@@ -60,17 +60,27 @@
       (S.cat === 'both' || x.kind === S.cat) &&
       (S.level === 'all' || (S.level === 'easy' ? x.level === 1 : x.level >= 2)));
   }
-  // Pick n films, preferring ones this device hasn't shown yet.
+  // Shuffled deck: nothing comes back until everything in this pool has been played on this device.
+  // When the pool runs out, a new round of the deck starts; the newer half of the last round stays
+  // marked as played so it comes at the end of the new round, never straight after itself.
+  function deckOrder(pool, key, want) {
+    const played = store.get(key, []);
+    const seen = new Set(played), inPool = new Set(pool.map(x => x.id));
+    let order = shuffle(pool.filter(x => !seen.has(x.id)));
+    if (order.length < want) {
+      const pos = new Map(played.map((id, i) => [id, i]));
+      const old = pool.filter(x => seen.has(x.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id));
+      const cut = Math.ceil(old.length / 2), older = shuffle(old.slice(0, cut)), newer = shuffle(old.slice(cut));
+      order = order.concat(older, newer);
+      const taking = new Set(order.slice(0, want).map(x => x.id));
+      store.set(key, played.filter(id => !inPool.has(id)).concat(newer.filter(x => !taking.has(x.id)).map(x => x.id)));
+    }
+    return order.slice(0, want);
+  }
+  // Pick n films for this game from the deck.
   function pickFilms(n) {
     const p = pool();
-    const played = new Set(store.get('nv-played', []));
-    const want = n === 'all' ? p.length : Math.min(n, p.length);
-    let fresh = shuffle(p.filter(x => !played.has(x.id)));
-    if (fresh.length < want) {
-      store.set('nv-played', [...played].filter(id => !p.some(x => x.id === id)));
-      fresh = fresh.concat(shuffle(p.filter(x => played.has(x.id))));
-    }
-    return fresh.slice(0, want);
+    return deckOrder(p, 'nv-played', n === 'all' ? p.length : Math.min(n, p.length));
   }
   function markPlayed(id) {
     const p = store.get('nv-played', []);

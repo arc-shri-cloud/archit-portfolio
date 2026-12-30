@@ -59,6 +59,10 @@ A famous Bollywood dialogue (under 10 words) starts as one blank per word. As th
 - **Timer:** 30, 45 or 60 seconds. **Solo:** type the line (spelling is forgiving) or press "I know it" and say whether you had it.
 - **Adding dialogues:** one line in `dialogue/dialogues.js`: `['the line', 'the film']`, under 10 words.
 
+## No repeats
+
+Every game deals its questions like a shuffled deck, kept on each device: nothing comes back until the whole bank for that setting has been played, across games and page reloads. When the bank runs out a new round of the deck starts, and the newer half of the last round goes to the back so nothing repeats straight after itself.
+
 ## Adding questions
 
 Open `emojiquiz/questions.js`, copy a line and change it. The comment at the top explains each field.

@@ -35,16 +35,26 @@
     return Array.from({ length: n }, (_, k) => FIRST_AT + k * (last - FIRST_AT) / (n - 1));
   }
 
-  // Pick n dialogues, preferring ones this device hasn't shown yet.
-  function pickLines(n) {
-    const played = new Set(store.get('dl-played', []));
-    const want = n === 'all' ? lines.length : Math.min(n, lines.length);
-    let fresh = shuffle(lines.filter(x => !played.has(x.id)));
-    if (fresh.length < want) {
-      store.set('dl-played', []);
-      fresh = fresh.concat(shuffle(lines.filter(x => played.has(x.id))));
+  // Shuffled deck: nothing comes back until everything in this pool has been played on this device.
+  // When the pool runs out, a new round of the deck starts; the newer half of the last round stays
+  // marked as played so it comes at the end of the new round, never straight after itself.
+  function deckOrder(pool, key, want) {
+    const played = store.get(key, []);
+    const seen = new Set(played), inPool = new Set(pool.map(x => x.id));
+    let order = shuffle(pool.filter(x => !seen.has(x.id)));
+    if (order.length < want) {
+      const pos = new Map(played.map((id, i) => [id, i]));
+      const old = pool.filter(x => seen.has(x.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id));
+      const cut = Math.ceil(old.length / 2), older = shuffle(old.slice(0, cut)), newer = shuffle(old.slice(cut));
+      order = order.concat(older, newer);
+      const taking = new Set(order.slice(0, want).map(x => x.id));
+      store.set(key, played.filter(id => !inPool.has(id)).concat(newer.filter(x => !taking.has(x.id)).map(x => x.id)));
     }
-    return fresh.slice(0, want);
+    return order.slice(0, want);
+  }
+  // Pick n dialogues for this game from the deck.
+  function pickLines(n) {
+    return deckOrder(lines, 'dl-played', n === 'all' ? lines.length : Math.min(n, lines.length));
   }
   function markPlayed(id) {
     const p = store.get('dl-played', []);
@@ -141,7 +151,7 @@
   const saved = store.get('dl-setup', {});
   const S = {
     mode: ['host', 'solo'].includes(saved.mode) ? saved.mode : 'host',
-    count: [10, 'all'].includes(saved.count) ? saved.count : 10,
+    count: [10, 20, 30, 'all'].includes(saved.count) ? saved.count : 10,
     timer: [30, 45, 60].includes(saved.timer) ? saved.timer : 30,
     sound: saved.sound !== false,
     teams: Array.isArray(saved.teams) && saved.teams.length >= 2 ? saved.teams.slice(0, MAX_TEAMS) : DEFAULT_TEAMS.slice(0, 2)
@@ -167,7 +177,7 @@
             <button type="button" class="mode" data-mode="solo" aria-pressed="${S.mode === 'solo'}"><span class="ic">🙋</span><span class="txt"><b>Solo</b><span>Play on your own. Type the line, or check yourself.</span></span></button>
           </div>
         </div>
-        <div><span class="field-label">How many dialogues</span>${chips('count', [[10, '10'], ['all', `All ${lines.length}`]], S.count)}</div>
+        <div><span class="field-label">How many dialogues</span>${chips('count', [[10, '10'], [20, '20'], [30, '30'], ['all', `All ${lines.length}`]], S.count)}</div>
         <div id="teamsBox" ${S.mode === 'host' ? '' : 'hidden'}>
           <span class="field-label">Teams or players</span>
           <div class="teams" id="teams"></div>
