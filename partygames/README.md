@@ -1,6 +1,6 @@
 # Party Games
 
-Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` and Guess the Dialogue at `/partygames/dialogue/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
+Browser party games at `/partygames/`: the Bollywood Emoji Quiz at `/partygames/emojiquiz/` and Dumb Charades at `/partygames/charades/` Movies Without Vowels at `/partygames/novowels/` Guess the Dialogue at `/partygames/dialogue/` and Plot in One Line at `/partygames/plot/`. Plain HTML, CSS and JavaScript like the rest of the site: no build step.
 
 ```
 partygames/
@@ -26,6 +26,11 @@ partygames/
     dialogues.js              the dialogue list: one line per dialogue, with its film
     dialogue.js               setup, timed word reveals, host mode, solo mode and scores
     dialogue.css
+  plot/
+    index.html                Plot in One Line (uses emojiquiz/quiz.css)
+    plots.js                  the film list: one line per film, with its plot in one silly sentence
+    plot.js                   setup, host mode, solo mode, timer and scores
+    plot.css
 api/party-config.js           hands the game room its Firebase web settings
 ```
 
@@ -58,6 +63,18 @@ A famous Bollywood dialogue (under 10 words) starts as one blank per word. As th
 - **Points:** 20 with no words showing, falling in steps of 5 as words fill in (never below 5). Show the film halves it. In host mode the host presses Space when someone shouts the line, which freezes the points, then taps who got it.
 - **Timer:** 30, 45 or 60 seconds. **Solo:** type the line (spelling is forgiving) or press "I know it" and say whether you had it.
 - **Adding dialogues:** one line in `dialogue/dialogues.js`: `['the line', 'the film']`, under 10 words.
+
+## Plot in One Line
+
+A whole film squeezed into one silly sentence ("Rich girl on a ship falls for a poor artist, and there was room on that door"). Players name the film.
+
+- **Films:** Bollywood, Hollywood or Both. 10, 20, 30 or All.
+- **Host a group:** one screen. The host reads the plot out, everyone shouts, and the host taps Reveal, then the team or player who got it first (up to 6).
+- **Solo:** type the film (spelling is forgiving, and short names like DDLJ or K3G count), tap "I know it" and say whether you had it, or open four options.
+- **Points:** 20, halved by "First letters" (shows each word's first letter and a dash for every other letter: D _ _   C _ _ _ _ _   H _ _) and halved by "Show options", so 20, 10 or 5. Timer Off, 30 or 60 seconds, with a beep in the last 5 seconds.
+- **Adding films:** one line in `plot/plots.js`: `['the film', 'the plot in one line', ['other names']]`. Leave the film's name and its characters' names out of the plot.
+
+Keyboard on the big screen: `L` first letters, `O` options, `Space` reveal, `1`–`6` give points, `0` nobody, `F` full screen.
 
 ## No repeats
 

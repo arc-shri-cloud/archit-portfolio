@@ -21,6 +21,10 @@
     { "source": "/partygames/guess-the-dialogue/", "destination": "/partygames/dialogue/", "permanent": false },
     { "source": "/partygames/guess-the-dialogue/:path*", "destination": "/partygames/dialogue/:path*", "permanent": false },
     { "source": "/partygames/dialogues/", "destination": "/partygames/dialogue/", "permanent": false },
-    { "source": "/partygames/dialogues/:path*", "destination": "/partygames/dialogue/:path*", "permanent": false }
+    { "source": "/partygames/dialogues/:path*", "destination": "/partygames/dialogue/:path*", "permanent": false },
+    { "source": "/partygames/plot-in-one-line/", "destination": "/partygames/plot/", "permanent": false },
+    { "source": "/partygames/plot-in-one-line/:path*", "destination": "/partygames/plot/:path*", "permanent": false },
+    { "source": "/partygames/plotinoneline/", "destination": "/partygames/plot/", "permanent": false },
+    { "source": "/partygames/plotinoneline/:path*", "destination": "/partygames/plot/:path*", "permanent": false }
   ]
 }

@@ -1,0 +1,28 @@
+/* Plot in one line — extra styles on top of emojiquiz/quiz.css (setup, scores, options, timer) */
+.modes.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 520px) { .modes.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* The plot: one big quoted sentence, smaller the longer it is */
+.pl-plot { flex: 1; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: clamp(18px, 4vw, 48px) clamp(14px, 4vw, 56px); border-radius: 18px; background: var(--ink2); border: 1px solid var(--line); text-align: center; }
+.pl-text { margin: 0; max-width: 34ch; font-family: var(--serif); font-weight: 700; line-height: 1.2; color: var(--gold2); text-wrap: balance;
+  font-size: clamp(24px, min(calc(min(88vw, 1080px) * 5.2 / var(--n)), 7.5vh), 64px); }
+.pl-plot.small { flex: none; min-height: 120px; padding: 20px 16px; }
+.pl-plot.small .pl-text { max-width: 40ch; font-size: clamp(19px, min(calc(min(86vw, 1000px) * 3.6 / var(--n)), 5vh), 36px); }
+
+/* The first-letters hint: D _ _   C _ _ _ _ _   H _ _ */
+.pl-shape { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-weight: 800; letter-spacing: 0.06em; color: var(--text); font-size: clamp(20px, 3.4vw, 34px); }
+.pl-shape span { white-space: nowrap; }
+
+.pl-sample { margin: 16px auto 0; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+.pl-quote { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--gold2); max-width: 36ch; }
+.pl-arrow { font-weight: 600; color: var(--text2); }
+
+/* Solo: type a guess */
+.pl-guess { display: flex; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; }
+.pl-guess input { flex: 1; min-width: 0; min-height: 54px; font-size: 18px; }
+.pl-guess .btn { min-height: 54px; min-width: 110px; font-size: 17px; }
+.pl-try { text-align: center; min-height: 1.5em; color: var(--bad); font-weight: 600; }
+.pl-try.shake { animation: pl-shake 0.35s; }
+@keyframes pl-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .pl-try.shake { animation: none; } }
+.missed li .q { font-weight: 600; }
