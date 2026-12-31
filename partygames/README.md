@@ -83,7 +83,7 @@ Keyboard on the big screen: `L` first letters, `O` options, `Space` reveal, `1`â
 
 ## 3 Characters Only
 
-Three characters from one Bollywood film appear one at a time: the first at second 1, the second at second 5, the third at second 10. Then there are 10 more seconds to name the film, so each round is 20 seconds.
+Three characters from one Bollywood film appear one at a time: the first at second 1, the second at second 5, the third at second 10. Then there are 20 more seconds to name the film, so each round is 30 seconds.
 
 - **Points:** 20 with one name showing, 10 with two, 5 with all three. In host mode the host presses Space when someone shouts the film, which freezes the points, then taps who got it (up to 6 teams or players).
 - **Solo:** type the film (spelling is forgiving, and short names like DDLJ or K3G count) or press "I know it" and say whether you had it. 10, 20, 30 or All films.

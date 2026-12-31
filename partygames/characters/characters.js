@@ -1,6 +1,6 @@
 /* 3 Characters Only — three character names from one Bollywood film appear one at a time: the first at
-   second 1, the second at second 5 and the third at second 10. Then there are 10 more seconds to name the
-   film, so a round is 20 seconds. The fewer names you needed, the more it's worth. Host mode (one screen,
+   second 1, the second at second 5 and the third at second 10. Then there are 20 more seconds to name the
+   film, so a round is 30 seconds. The fewer names you needed, the more it's worth. Host mode (one screen,
    teams or players shout, the host taps who got it first) and solo mode (type the film, or say whether
    you had it). The films are in characters/films.js. */
 {
@@ -10,7 +10,7 @@
   const MAX_TEAMS = 6;
   const ROUND = 10;               // score table after every 10 films in host mode
   const REVEAL = [1, 5, 10];      // the second each name appears
-  const TOTAL = 20;               // seconds in a round: 10 more after the third name
+  const TOTAL = 30;               // seconds in a round: 20 more after the third name
   const POINTS = [20, 20, 10, 5]; // worth with 0, 1, 2 or 3 names showing
 
   /* ── helpers ── */
@@ -190,7 +190,7 @@
             <li><b>0:01</b>First name<span>20 points</span></li>
             <li><b>0:05</b>Second name<span>10 points</span></li>
             <li><b>0:10</b>Third name<span>5 points</span></li>
-            <li><b>0:20</b>Time's up<span>0 points</span></li>
+            <li><b>0:30</b>Time's up<span>0 points</span></li>
           </ol>
         </div>
         <div><span class="field-label">Sound</span>${chips('sound', [['true', 'Beeps on'], ['false', 'Silent']], S.sound)}</div>
